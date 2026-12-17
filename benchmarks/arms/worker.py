@@ -10,6 +10,7 @@ import imageio_ffmpeg
 import numpy as np
 from control import align_handles, command, grasp_axis
 from run import make, reference
+from targets import handles
 from vision import scan
 
 COVER = """<body name="cover" mocap="true" pos="0 0 -1">
@@ -18,7 +19,7 @@ COVER = """<body name="cover" mocap="true" pos="0 0 -1">
 
 
 class Servo:
-    def __init__(self, case, seed, record, multi=True):
+    def __init__(self, case, seed, record, multi=True, visual_handles=False):
         self.multi = multi
         self.case = case
         self.blackout = 24 + 12 * (seed % 4) if case == "search" else 0
@@ -60,10 +61,11 @@ class Servo:
             self.state, *_ = self.env.step(
                 np.tile([0, 0, 0, 0, 0, 0, -1], 2 if self.dual else 1)
             )
-        # Privileged state for scores and the dual-arm geometric controller only.
+        # Scoring only, except for the original dual-arm state baseline.
         self.initial, _ = reference(self.env, self.dual)
         if self.dual:
-            self.handles, self.angle = align_handles(self.initial.copy())
+            estimates = handles(self.env.sim) if visual_handles else self.initial.copy()
+            self.handles, self.angle = align_handles(estimates)
         else:
             _, self.src, self.base, angle, _ = scan(self.env.sim)
             if self.src is None or self.base is None:
@@ -314,7 +316,13 @@ def send(**fields):
 
 
 def main():
-    robot = Servo(sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4] == "multi")
+    robot = Servo(
+        sys.argv[1],
+        int(sys.argv[2]),
+        sys.argv[3],
+        sys.argv[4] == "multi",
+        sys.argv[5:] == ["rgbd"],
+    )
     try:
         send(tick=0, phase="open", **robot.camera())
         for line in sys.stdin:

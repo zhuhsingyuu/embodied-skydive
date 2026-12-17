@@ -1,5 +1,7 @@
 # 实验路线
 
+> [扩展实验已发布](docs/extended.md)。已完成 72 对 Panda 速度测试、45 轮合成语音、80 轮 RGB-D 操作、两套协议各 200 次 LIBERO 尝试和 60 对跨场景仿真。以下保留原始计划供对照。本阶段不采集真人语音，不开展实体设备实验。
+
 [简体中文首页](README.md)　·　[English overview](README.en.md)　·　[已完成的实验](docs/vision.md)　·　[运行指南](docs/guide.zh-CN.md)
 
 **[Panda 集成评测](docs/panda.md)已完成首批 62 轮和后续 42 轮。** 云端技能流、单臂改口、遮挡恢复与双臂协同均有实测。下一步需要扩大不同遮挡时机的对照。
@@ -17,7 +19,7 @@
 | 已收录 | [双臂抬锅](reports/replication/hold.csv)首批 100 轮，另用 50 个布局做 100 轮配对复测 | 依赖真实仿真把手坐标，这两批未接入云端规划 |
 | 本地预实验 | LIBERO 的 130 个任务定义均完成重置、单步推进和双相机检查。推盘任务在 3 个初始状态中达到目标 2 次 | 130 项只验证接口。推盘使用随机重置和脚本执行 509 步，其中一个初始状态参与了调试 |
 
-LIBERO 预实验尚未随本仓库发布。其他已收录的实验可以直接使用仓库脚本核验。
+早期随机重置的推盘预实验单独记录。新的 LIBERO 评测使用官方初始状态，已提供缓存计划和重放脚本。
 
 ## 第一阶段 · 恢复策略和视觉堆叠
 
@@ -25,7 +27,7 @@ LIBERO 预实验尚未随本仓库发布。其他已收录的实验可以直接�
 2. **堆叠泛化。** 改变相机、光照和积木间距。遇到红块被挡住时，比较腕部补拍与停止询问。
 3. **模型贡献。** 在已接入模型的 Panda 上配对比较本地规则与云端规划。分开报告固定技能顺序、模型选边和模型检索的效果。
 
-## 第二阶段 · LIBERO 多任务评测
+## 第二阶段 · LIBERO 多任务评测（首批已完成）
 
 | 步骤 | 规模 | 产物 |
 | --- | --- | --- |
@@ -60,6 +62,4 @@ python3 scripts/storage.py --sample "$batch" --episodes 200
 
 ## English summary
 
-The next milestone is a camera-driven Panda stack with an independent physics scorer. Compare the state-based controller and the visual policy on matched layouts, then evaluate on new layouts. The earlier Panda and dual-arm checks used simulator state. The 130 LIBERO checks covered reset, one step and both cameras. Those local pilots are separate from the published model results.
-
-Start with one task from each of four LIBERO suites. Check the official initial states, step limits and success criteria, then run a 20-episode pilot before the planned 200-episode evaluation. Report results per task, including refusals, retries, latency and cost. Later work covers autonomous retrieval, mid-motion instructions, recovery and coordinated manipulation.
+[The follow-up study](docs/extended.md) now covers paired streaming tests, synthetic speech, two-object sorting, camera-based pot lifting and 40 LIBERO tasks. The motion tests use local controllers in simulation. No physical equipment or live audio was used.

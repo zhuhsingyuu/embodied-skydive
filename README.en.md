@@ -49,8 +49,8 @@ Open `runs/return.mp4` after the episode finishes. To interrupt the arm yourself
 
 ## Measured performance
 
-In **50 of 58** streaming trials, the arm began moving before DeepSeek finished its reply. Median time to first motion was **716 ms**. Across six trials with synthesized Mandarin speech, the median time from detecting speech to a stationary arm was **385 ms**.
+The arm moved sooner with incremental execution in **53 of 72 matched pairs**. The median paired improvement was **97 ms**. Both modes completed all 72 tasks. In a separate set of 45 synthesized Mandarin interruptions, all nine stop commands succeeded. In heavy noise the arm sometimes held position and waited for clarification.
 
-All demonstrations use simulation. Cameras run continuously on the host and the cloud model receives windows of still images. Speech recognition covers a limited set of Mandarin commands. Live microphone and physical robot latency remain untested.
+All demonstrations use simulation. Cameras run continuously on the host and the cloud model receives windows of still images. Speech recognition covers a limited set of Mandarin commands.
 
-[Explore 104 trials, failure cases and reproduction steps (Chinese) →](docs/panda.md)
+[Explore the experiments and reproduction steps (Chinese) →](docs/extended.md)

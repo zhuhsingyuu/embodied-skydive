@@ -1,5 +1,7 @@
 # 和 Awesome Skydive Robotics 有多少重合？
 
+> 这是早期项目对照。新的仿真实验结果见 [Panda 与 LIBERO 评测](extended.md)。
+
 [首页](../README.md) · [实验记录](vision.md) · [目录快照](https://github.com/LambdaHumanoid/Awesome-skydive-robotics/tree/8cf2a83985e2efdcec2e072d43f76c96e2284c7b)
 
 2026-12-17 的这份目录首页列出 **190 个项目与演示**。它汇集了视频、控制台、论文和评测项目，包含真机、仿真、脚本回放、成功和失败示例。各条目的硬件、接口与验收方式不同，无法将我们自己的实验次数除以 190 得到覆盖率。

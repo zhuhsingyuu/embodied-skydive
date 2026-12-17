@@ -2,6 +2,8 @@
 
 [首页](../README.md)　·　[104 轮结果](../reports/panda/results.csv)　·　[事件记录](../reports/panda/traces.json.gz)　·　[控制器独立评测](../benchmarks/arms/README.md)
 
+> 本文记录首批 104 轮实验。后续的 [合成语音、速度对照与多任务操作](extended.md) 已单独发布。
+
 把红块往绿块上放时，说一句“请放回原来的位置”。在[这轮实验](../reports/panda/voice-back-604.mp4)里，机械臂先保持夹持，模型从历史画面中选出第 0 帧。控制器把红块放回距起点 0.75 mm 处。视频是无声双视角录屏，语音时间来自本地识别日志。
 
 ## 谁做决定

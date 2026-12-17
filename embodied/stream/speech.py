@@ -5,6 +5,7 @@ import json
 import sys
 import time
 import wave
+from collections import deque
 from pathlib import Path
 
 import numpy as np
@@ -102,18 +103,37 @@ async def chunks(source):
                 await asyncio.sleep(max(0, due - time.monotonic()))
 
 
+class EnergyGate:
+    """Use recent trailing noise to avoid hearing one utterance twice."""
+
+    def __init__(self, threshold, adaptive):
+        self.minimum = self.current = threshold
+        self.adaptive = adaptive
+        self.levels = deque(maxlen=15)
+
+    def observe(self, rms):
+        self.levels.append(rms)
+        return rms >= self.current
+
+    def endpoint(self):
+        if self.adaptive and len(self.levels) >= 5:
+            self.current = max(self.minimum, 1.6 * float(np.median(self.levels)))
+
+
 async def listen(session, source, decoder, threshold):
     if session.args.cue:
         await session.travel.wait()
     active = False
     prev = None
+    gate = EnergyGate(threshold, not getattr(session.args, "fixed_threshold", True))
     stream = chunks(source)
     try:
         async for data in stream:
             rms = float(np.sqrt(np.mean(np.frombuffer(data, "<i2").astype(float) ** 2)))
-            if rms >= threshold:
+            heard = gate.observe(rms)
+            if heard:
                 session.log("energy")
-            if not active and rms >= threshold:
+            if not active and heard:
                 session.speech_start()
                 active = True
             text, final = await asyncio.to_thread(decoder.observe, data)
@@ -123,6 +143,7 @@ async def listen(session, source, decoder, threshold):
             if not active:
                 continue
             if final:
+                gate.endpoint()
                 session.speech_end(intent(text))
                 active = False
                 prev = None

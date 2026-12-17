@@ -1,5 +1,6 @@
 """Optional, local-only Mandarin synthesis for the WAV interruption trials (Python 3.12)."""
 
+import argparse
 import audioop
 import hashlib
 import subprocess
@@ -25,8 +26,20 @@ PHRASES = {
 }
 
 
+EXTRA = {
+    "left": "请把方块放在左边。",
+    "right": "请把红色方块放到右侧。",
+    "back": "请把手里的积木放回原位。",
+    "stop": "等一下，别动。",
+    "long": "麻烦你把这块积木放到右边去，谢谢。",
+}
+
+
 def main():
-    dest = ROOT / "fixtures"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--extra", action="store_true")
+    args = parser.parse_args()
+    dest = ROOT / ("extra" if args.extra else "fixtures")
     dest.mkdir(exist_ok=True, parents=True)
     archive = ROOT / "voice.tar.bz2"
     if not archive.exists():
@@ -39,7 +52,7 @@ def main():
     with tarfile.open(archive) as tar:
         tar.extractall(dest, filter="data")
     tts = PiperVoice.load(str(dest / PACK / "zh_CN-huayan-medium.onnx"))
-    for name, phrase in PHRASES.items():
+    for name, phrase in (EXTRA if args.extra else PHRASES).items():
         audio = next(tts.synthesize(phrase))
         pcm = (
             (np.asarray(audio.audio_float_array).clip(-1, 1) * 31000)

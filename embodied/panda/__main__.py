@@ -47,6 +47,11 @@ def parse(argv=None):
         action="store_true",
         help="Disable overhead and side-view RGB-D fallback",
     )
+    p.add_argument(
+        "--visual-handles",
+        action="store_true",
+        help="Locate both pot handles by calibrated overhead RGB-D",
+    )
     p.add_argument("--serial", action="store_true")
     p.add_argument("--fast", action="store_true")
     p.add_argument("--record", type=Path)
@@ -58,12 +63,19 @@ def parse(argv=None):
         group.add_argument(
             "--" + source, action="store_const", const=source, dest="source"
         )
+    p.add_argument(
+        "--fixed-threshold",
+        action="store_true",
+        help="Keep a fixed energy threshold after speech ends",
+    )
     p.add_argument("--threshold", type=float, default=450)
     p.add_argument("--asr-model", type=Path, default=MODEL)
     p.add_argument("--cue", action="store_true")
     p.add_argument("--listen", action="store_true")
     p.add_argument("--expect", choices=["left", "right", "stack", "return", "stopped"])
     a = p.parse_args(argv)
+    if a.visual_handles and (not a.case.startswith("dual") or a.front_only):
+        p.error("visual handles require dual arms and the overhead camera")
     if a.fast and (a.backend == "bailian" or a.source or a.interactive):
         p.error("fast is only for local smoke tests")
     if (a.source or a.interactive) and a.case not in ("stack", "dual", "dual_high"):
