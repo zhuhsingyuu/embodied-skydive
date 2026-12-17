@@ -1,0 +1,2 @@
+run,origin,seed,scenario,memory,origin_read,final_verb,final_pad,status,passed,placed,held,error_mm,interrupt_sim_s,cancel_sim_s,requests,input_tokens,output_tokens,peak_cny,wall_s
+20261217-172605-0a5b04,A,7,transfer,real,,ask,,ask,False,False,True,,,,3,2398,94,0.005548,6.128

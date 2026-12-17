@@ -1,0 +1,13 @@
+scenario,memory,reflect,fast,slow,images,input_est,output_est,offpeak_cny,peak_cny,peak_heavy_cny
+transfer,real,True,2,2,10,4116,576,0.00642,0.01284,0.026664
+sham,real,True,3,2,15,5860,608,0.008292,0.016584,0.031176
+return,real,True,3,2,18,6443,608,0.008875,0.01775,0.032342
+return,off,True,3,1,10,4106,352,0.005514,0.011028,0.019476
+return,placebo,True,3,1,11,4292,352,0.0057,0.0114,0.019848
+blocked,real,True,3,1,11,4313,352,0.005721,0.011442,0.01989
+transfer,real,False,3,0,6,2644,96,0.003028,0.006056,0.00836
+sham,real,False,4,0,10,4092,128,0.004604,0.009208,0.01228
+return,real,False,4,0,13,4675,128,0.005187,0.010374,0.013446
+return,off,False,3,0,6,2635,96,0.003019,0.006038,0.008342
+return,placebo,False,3,0,7,2821,96,0.003205,0.00641,0.008714
+blocked,real,False,3,0,7,2834,96,0.003218,0.006436,0.00874
