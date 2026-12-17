@@ -1,4 +1,4 @@
-"""One active Panda at a time, with one in-scene corrective attempt."""
+"""One active Panda at a time, with bounded observation and in-scene recovery."""
 
 import asyncio
 import os
@@ -7,6 +7,7 @@ import time
 from ..panda.__main__ import parse
 from ..panda.session import Bridge, Session
 from .review import Planner, decision, frame, resolve
+from .semantic import describe, select
 
 
 class TableBridge(Bridge):
@@ -95,10 +96,18 @@ class Resident:
             self.reset_required = False
         row["scene"] = self.scene
         row["worker"] = self.bridge.child.pid
-        for i in range(2):
+        challenge = row.get("challenge")
+        repairs = getattr(self.options, "repairs", 1)
+        rescanned = False
+        for i in range(repairs + 1):
             if self.cancel:
                 return "stopped", None
-            start = await self.bridge.step(prepare=True, fault=fault and not i)
+            fixture = fault and not i
+            if challenge == "cascade":
+                fixture = ("right", "left", False)[i]
+            elif challenge == "repeat":
+                fixture = True
+            start = await self.bridge.step(prepare=True, fault=fixture)
             if "fault" in start:
                 return "needs_reset", None
             attempt = {"start_tick": start["tick"], "before": start["zone"]}
@@ -119,7 +128,31 @@ class Resident:
                 )
             if self.cancel:
                 return "stopped", None
-            end = await self.bridge.step(inspect=True)
+            drop = challenge == "blind" or (
+                i == 0 and challenge in ("dropout", "cascade")
+            )
+            end = await self.bridge.step(inspect=True, drop=drop)
+            if self.cancel:
+                return "stopped", None
+            if end.get("missing"):
+                if rescanned or not end.get("opened") or not end.get("idle"):
+                    return "ask", None
+                rescan = await brain.missing_view(goal)
+                attempt["perception"] = {
+                    "issue": "missing",
+                    "decision": rescan,
+                    "tick": end["tick"],
+                }
+                if self.cancel:
+                    return "stopped", None
+                if rescan != "RESCAN":
+                    return "ask", None
+                rescanned = True
+                end = await self.bridge.step(inspect=True, drop=challenge == "blind")
+                if end.get("missing") or end.get("tick") != attempt["end_tick"]:
+                    attempt["perception"]["result"] = "unavailable"
+                    return "ask", None
+                attempt["perception"]["result"] = "recovered"
             if "fault" in end:
                 return "rejected", None
             if self.cancel:
@@ -139,61 +172,103 @@ class Resident:
                 return "verified", frame(end).jpeg_bytes
             if choice != "retry":
                 return "ask", None
+            if i >= repairs:
+                attempt["decision"] = "retry_limit"
+                break
+            if end["zone"] in brain.outcomes:
+                attempt["decision"] = "no_progress"
+                return "no_progress", None
+            brain.outcomes.append(end["zone"])
         return "retry_limit", None
 
-    async def run(self, action, tag=None, save=None, seed=None, fault=False):
+    async def run(
+        self,
+        action,
+        tag=None,
+        save=None,
+        seed=None,
+        fault=False,
+        challenge=None,
+        text=None,
+        preview=False,
+    ):
         if self.busy:
             return {"status": "busy"}
-        if self.reset_required and seed is None:
+        if self.reset_required and seed is None and not preview:
             return {"status": "needs_reset"}
-        if fault and not self.options.diagnostics:
+        if (fault or challenge) and not self.options.diagnostics:
             return {"status": "diagnostics_disabled"}
+        if action == "language" and self.options.backend != "bailian":
+            return {"status": "model_required"}
         ref = self.memory.recall(tag) if action in ("repeat", "opposite") else None
-        goal = resolve(action, ref)
-        if goal is None:
+        if action != "language" and resolve(action, ref) is None:
             return {"status": "no_reference"}
+        brain = Planner(self.options.backend, self.options.max_requests, ref)
         self.busy = True
         self.cancel = False
         start = time.monotonic()
+        key = None
+        row = {
+            "action": action,
+            "backend": self.options.backend,
+            "fault": fault,
+            "attempts": [],
+        }
+        photo = None
+        result = "interrupted"
         try:
-            source = ref["id"] if ref else None
-            key = self.memory.begin(action, goal, save, source)
-            row = {
-                "id": key,
-                "action": action,
-                "goal": goal,
-                "reference": source,
-                "backend": self.options.backend,
-                "fault": fault,
-                "attempts": [],
-            }
-            brain = Planner(self.options.backend, self.options.max_requests, ref)
-            photo = None
-            try:
-                result, photo = await asyncio.wait_for(
-                    self.execute(brain, goal, seed, fault, row), self.options.timeout
-                )
-            except TimeoutError:
-                result = "timeout"
-            except Exception as exc:  # noqa: BLE001 - isolate tasks and never forward transport secrets
-                row["error"] = type(exc).__name__
-                result = "error"
-            finally:
-                await brain.close()
-            if self.cancel:
-                result, photo = "stopped", None
-            if result != "verified":
-                # A timed-out/held/uncertain scene is never silently resumed.
-                self.reset_required = True
-                await self.close()
-            row.update(
-                status=result,
-                requests=brain.requests,
-                elapsed_s=round(time.monotonic() - start, 3),
-            )
-            self.memory.finish(key, row, photo)
-            self.count += 1
-            return row
+            async with asyncio.timeout(self.options.timeout):
+                op = action
+                if action == "language":
+                    summaries = describe(self.memory.candidates())
+                    choice = await select(brain, text, summaries, lambda: self.cancel)
+                    if self.cancel or not choice:
+                        return {
+                            "status": "stopped" if self.cancel else "ask",
+                            "requests": brain.requests,
+                        }
+                    op = choice.op
+                    ref = self.memory.by_id(choice.source) if choice.source else None
+                    brain.reference = ref
+                    row.update(text=text, operation=op, candidates=len(summaries))
+                goal = resolve(op, ref)
+                if goal is None:
+                    return {"status": "ask", "requests": brain.requests}
+                source = ref["id"] if ref else None
+                row.update(goal=goal, reference=source)
+                if preview:
+                    return dict(row, status="preview", requests=brain.requests)
+                if challenge == "cascade" and goal != "stack":
+                    return {"status": "invalid", "requests": brain.requests}
+                if challenge:
+                    row["challenge"] = challenge
+                key = self.memory.begin(action, goal, save, source)
+                row["id"] = key
+                result, photo = await self.execute(brain, goal, seed, fault, row)
+        except TimeoutError:
+            result = "timeout"
+        except Exception as exc:  # noqa: BLE001 - isolate each task and avoid disclosing transport secrets
+            row["error"] = type(exc).__name__
+            result = "error"
         finally:
-            self.busy = False
-            self.active = None
+            try:
+                await brain.close()
+                if key is not None:
+                    if self.cancel:
+                        result, photo = "stopped", None
+                    if result != "verified":
+                        self.reset_required = True
+                        await self.close()
+                    row.update(
+                        status=result,
+                        requests=brain.requests,
+                        elapsed_s=round(time.monotonic() - start, 3),
+                    )
+                    self.memory.finish(key, row, photo)
+                    self.count += 1
+            finally:
+                self.busy = False
+                self.active = None
+        if key is None:
+            row.update(status=result, requests=brain.requests)
+        return row

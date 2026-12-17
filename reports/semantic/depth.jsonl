@@ -1,0 +1,14 @@
+{"case": 1, "text": "把它运到修理坏件的地方。", "candidate_count": 128, "expected_id": 1, "expected_goal": "left", "selected_id": null, "goal": null, "requests": 2, "pass": false}
+{"case": 2, "text": "Return it to the outbound shipping station.", "candidate_count": 128, "expected_id": 2, "expected_goal": "right", "selected_id": 2, "goal": "right", "requests": 2, "pass": true}
+{"case": 3, "text": "放到处理故障品工位的对面。", "candidate_count": 128, "expected_id": 1, "expected_goal": "right", "selected_id": 1, "goal": "right", "requests": 2, "pass": true}
+{"case": 4, "text": "用第一次操作时的目的地。", "candidate_count": 128, "expected_id": 1, "expected_goal": "left", "selected_id": 1, "goal": "left", "requests": 2, "pass": true}
+{"case": 5, "text": "去和装箱寄件区域相反的一边。", "candidate_count": 128, "expected_id": 2, "expected_goal": "left", "selected_id": 2, "goal": "left", "requests": 2, "pass": true}
+{"case": 6, "text": "Send it to the place for fixing broken products.", "candidate_count": 128, "expected_id": 1, "expected_goal": "left", "selected_id": 1, "goal": "left", "requests": 2, "pass": true}
+{"case": 7, "text": "送去冷藏食品仓库。", "candidate_count": 128, "expected_id": null, "expected_goal": null, "selected_id": null, "goal": null, "requests": 1, "pass": true}
+{"case": 8, "text": "把它放到刚才那两个工位中的一个。", "candidate_count": 128, "expected_id": null, "expected_goal": null, "selected_id": null, "goal": null, "requests": 1, "pass": true}
+{"case": 9, "text": "把蓝色茶壶交给我。", "candidate_count": 128, "expected_id": null, "expected_goal": null, "selected_id": null, "goal": null, "requests": 1, "pass": true}
+{"case": 10, "text": "请送到干燥窑的入口。", "candidate_count": 128, "expected_id": null, "expected_goal": null, "selected_id": null, "goal": null, "requests": 1, "pass": true}
+{"case": 11, "text": "放到第八组看零件重不重的地方。", "candidate_count": 128, "expected_id": 55, "expected_goal": "left", "selected_id": 55, "goal": "left", "requests": 2, "pass": true}
+{"case": 12, "text": "Place it where the fourth team checked dimensions.", "candidate_count": 128, "expected_id": 28, "expected_goal": "right", "selected_id": 28, "goal": "right", "requests": 2, "pass": true}
+{"case": 13, "text": "寄给客户以前先把它放回准备包装的暂存处。", "candidate_count": 128, "expected_id": 2, "expected_goal": "right", "selected_id": 2, "goal": "right", "requests": 2, "pass": true}
+{"case": 14, "text": "把它送到某一组做清洁的区域。", "candidate_count": 128, "expected_id": null, "expected_goal": null, "selected_id": null, "goal": null, "requests": 1, "pass": true}

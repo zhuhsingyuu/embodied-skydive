@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-12-17T15:41:18+00:00",
+  "duration_s": 55,
+  "interval_s": 30,
+  "expected": 2,
+  "verified": 2,
+  "checks": 6,
+  "max_gap_s": 20.532,
+  "backend": "local",
+  "status": "passed",
+  "sha256": {
+    "scripts/resident_endurance.py": "167dfd31899ffa600b08180f402b51db7f75e151196f0b01f0e9bcc02690e593",
+    "benchmarks/arms/table_worker.py": "be946b14e0e14c10feaedbaacdd5d3cdfd22e875c4f072413c3b6889d3f3795d",
+    "benchmarks/arms/worker.py": "e5724482d9935fa46e8009a7e5c6ba80edf01a08d73042e4ed073da8a519c00e",
+    "embodied/panda/session.py": "5f814ce3d57021e5a54fb101347bd3bcc02232666c6c3679dac31bea66637637",
+    "embodied/resident/__init__.py": "2e55b9f11d990d1fc2625bca791670919b3631cae5c740af22f70b7778da0477",
+    "embodied/resident/__main__.py": "e7d17ccbe8a2e027995d16ec501aa45f39988f123c03d540f86e76f7d3ed9958",
+    "embodied/resident/memory.py": "5b9fb092b2d7bb9e918537dcf736c091c925ce94db0cdea9918a2313094c02f3",
+    "embodied/resident/review.py": "7126df858726e74dcf0d991d29945eb74e708cc1c646426fb3779320c4236dc3",
+    "embodied/resident/runtime.py": "04025ca82af084ccb4c814c6c1288b867804336f70982e64629de092ec31a0e6",
+    "embodied/resident/semantic.py": "46954c1e699ecaf18e28ceeb874fe0e142a1f6f373ac55e023c7ef7b809193a1"
+  },
+  "updated_utc": "2026-12-17T15:42:14+00:00",
+  "elapsed_s": 55.416,
+  "agent_rss_kib": 114544,
+  "sim_rss_kib": 904248,
+  "uptime_s": 55.09,
+  "last_tick": 794,
+  "retained": 2
+}

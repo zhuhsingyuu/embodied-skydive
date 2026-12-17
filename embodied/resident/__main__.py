@@ -29,7 +29,8 @@ async def dispatch(agent, request, closing):
     if op == "run":
         args = {k: v for k, v in request.items() if k != "op"}
         if (
-            set(args) - {"action", "tag", "save", "seed", "fault"}
+            set(args)
+            - {"action", "tag", "save", "seed", "fault", "challenge", "text", "preview"}
             or args.get("action") not in ACTIONS
         ):
             return invalid
@@ -39,10 +40,43 @@ async def dispatch(agent, request, closing):
             return invalid
         if type(args.get("fault", False)) is not bool:
             return invalid
+        if args.get("challenge") not in (
+            None,
+            "cascade",
+            "dropout",
+            "blind",
+            "repeat",
+        ) or (args.get("challenge") and args.get("fault")):
+            return invalid
+        if type(args.get("preview", False)) is not bool:
+            return invalid
+        if args["action"] == "language":
+            phrase = args.get("text")
+            if (
+                not isinstance(phrase, str)
+                or not phrase.strip()
+                or len(phrase) > 180
+                or not phrase.isprintable()
+            ):
+                return invalid
+        elif "text" in args or args.get("preview"):
+            return invalid
+        if args.get("preview") and any(
+            args.get(k) is not None for k in ("seed", "save", "challenge")
+        ):
+            return invalid
+        if args.get("preview") and args.get("fault"):
+            return invalid
         seed = args.get("seed", 0)
         if type(seed) is not int or not 0 <= seed < 2**32:
             return invalid
         return await agent.run(**args)
+    if op == "forget-id" and set(request) == {"op", "key"}:
+        if type(request["key"]) is not int or not 0 < request["key"] < 2**63:
+            return invalid
+        if agent.busy:
+            return {"status": "busy"}
+        return {"status": "forgotten", "rows": agent.memory.forget_id(request["key"])}
     if op == "forget" and set(request) == {"op", "tag"} and valid_tag(request["tag"]):
         if agent.busy:
             return {"status": "busy"}
@@ -110,14 +144,14 @@ async def client(path, args):
         await writer.drain()
         result = json.loads(await reader.readline())
         print(json.dumps(result, ensure_ascii=False))
-        if args.op == "run" and result["status"] != "verified":
+        if args.op == "run" and result["status"] not in ("verified", "preview"):
             raise SystemExit(1)
     finally:
         writer.close()
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="./run.sh resident", description=__doc__)
     parser.add_argument("--home", type=Path, default=Path(".state/resident"))
     commands = parser.add_subparsers(dest="op", required=True)
     host = commands.add_parser("serve")
@@ -125,9 +159,30 @@ def main():
     host.add_argument("--fast", action="store_true")
     host.add_argument("--diagnostics", action="store_true")
     host.add_argument("--keep", type=int, default=128)
-    host.add_argument("--timeout", type=int, default=100)
-    host.add_argument("--max-requests", type=int, default=8)
+    host.add_argument("--timeout", type=int, default=160)
+    host.add_argument("--max-requests", type=int, default=10)
+    host.add_argument(
+        "--repairs",
+        type=int,
+        choices=(0, 1, 2),
+        default=2,
+        help="Maximum safe regrasp attempts per command",
+    )
     run = commands.add_parser("run")
+    run.add_argument(
+        "--text", help="Instruction for language mode, sent to the cloud model"
+    )
+    run.add_argument(
+        "--preview",
+        action="store_true",
+        help="Resolve language only, without moving or writing history",
+    )
+    run.add_argument(
+        "--challenge",
+        choices=("cascade", "dropout", "blind", "repeat"),
+        help="Simulation fixture requiring serve --diagnostics",
+    )
+    commands.add_parser("forget-id").add_argument("key", type=int)
     run.add_argument("action", choices=ACTIONS)
     run.add_argument("--from", dest="tag")
     run.add_argument("--save")

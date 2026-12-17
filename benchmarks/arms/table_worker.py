@@ -31,7 +31,11 @@ class Table(Servo):
         if self.misplace and verb in (*PADS, "stack"):
             # Test fixture: change only the requested destination. The servo still
             # has to carry and release the cube with all ordinary guards enabled.
-            verb = "left" if verb == "right" else "right"
+            verb = (
+                ("left" if verb == "right" else "right")
+                if self.misplace is True
+                else self.misplace
+            )
             self.misplace = False
         super().skill(verb, seq)
         if verb in (*PADS, "stack"):
@@ -108,9 +112,20 @@ def main():
             msg = json.loads(line)
             try:
                 if msg.get("prepare"):
-                    out = robot.prepare(bool(msg.get("fault")))
+                    fault = msg.get("fault", False)
+                    if type(fault) is not bool and fault not in PADS:
+                        raise ValueError("invalid fixture")
+                    out = robot.prepare(fault)
                 elif msg.get("inspect"):
-                    out = robot.inspect()
+                    if msg.get("drop"):
+                        out = {
+                            "missing": True,
+                            "opened": robot.jaw < 0,
+                            "idle": not robot.active,
+                            "tick": robot.tick,
+                        }
+                    else:
+                        out = robot.inspect()
                 else:
                     out = robot.tick_once(msg)
             except ValueError as exc:

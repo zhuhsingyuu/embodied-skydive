@@ -72,3 +72,19 @@ class Memory:
 
     def close(self):
         self.db.close()
+
+    def candidates(self):
+        return self.db.execute("""SELECT id,goal,created,source,details FROM episodes
+        WHERE status='verified' AND jpeg IS NOT NULL ORDER BY id DESC LIMIT 128""").fetchall()
+
+    def by_id(self, key):
+        row = self.db.execute(
+            """SELECT id,goal,jpeg FROM episodes
+        WHERE status='verified' AND jpeg IS NOT NULL AND id=?""",
+            (key,),
+        ).fetchone()
+        return dict(row) if row else None
+
+    def forget_id(self, key):
+        with self.db as db:
+            return db.execute("DELETE FROM episodes WHERE id=?", (key,)).rowcount

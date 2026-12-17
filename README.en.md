@@ -35,21 +35,29 @@
 
 ## One workbench, several tasks
 
-Move the red cube to the left and save that destination as `home`. Ask for the opposite side next. The arm moves the cube to the right. After a restart, you can still recall `home`. A fresh camera observation tells the gripper where to pick up the cube on the new table.
+> “Move the red cube left. That's where we repair defective parts.”
+>
+> “Move it to the right to wait for packing and shipment.”
+>
+> *The service restarts with a fresh workbench.*
+>
+> “Take it back to where broken things get fixed.”
+
+That last instruction contains no direction or tag. DeepSeek chose the first verified task and used its photo alongside the new view. The arm delivered the cube to the left. On a subsequent request for the shipping area, a test fixture sent the first placement to the wrong side. The model saw the result and directed a second grasp to reach the right side.
 
 <p align="center">
   <img src="assets/panda/repair.gif" width="80%" alt="The red cube is placed on the wrong side, then picked up from the right and carried back to the requested left pad.">
   <br>
   <strong>Left requested　→　Right observed　→　Regrasp　→　Left verified</strong><br>
-  <sub>Accelerated simulation with local rules. A test fixture changes the first destination. The arm physically carries and releases the cube on both attempts.</sub>
+  <sub>A separate local simulation at increased speed, correcting in the opposite direction. A test fixture changes the first destination. The arm physically carries and releases the cube on both attempts.</sub>
 </p>
 
 | Stage | Decision | Check |
 | --- | --- | --- |
-| Recall | Look up the last verified goal or a named placement. Cloud planning also gets its photo | Locate the object again before reaching |
+| Recall | DeepSeek retrieves a verified episode by meaning and checks its choice. Explicit tags also work | Locate the object again before reaching |
 | Stream | DeepSeek sends one skill per line | Validate order, grip and release conditions. Invalidate pending actions on stop |
 | Review | The model receives before and after images, RGB-D observations and gripper state | Acceptance requires agreement between model, camera and independent simulator scoring |
-| Correct | Allow one retry from the observed position if the cube is accessible and the gripper is open | Stop if the retry fails. Require a new scene after an uncertain outcome |
+| Correct | Allow one observation retry and up to two safe regrasp attempts | Stop on repeated errors at the same location or persistent loss of vision |
 
 The resident process takes one command at a time. It keeps the same workbench between tasks and suspends simulation and model calls while idle. Task records and verified photos survive a restart. The physical simulation starts fresh. Resident mode uses a single arm and terminal commands for left, right and stack. The interactive `panda` entry point handles speech and two-arm demonstrations.
 
@@ -91,6 +99,18 @@ The second task's `reference` should match the first task's `id`. The third task
 
 [Reproduce the repair, use DeepSeek and supervise the process (Chinese) →](docs/resident.md)
 
+### Recall a goal in natural language
+
+Once cloud access is configured, start `./run.sh resident serve --backend bailian` in terminal A. These examples in terminal B use paid requests. The first two move the arm. The third selects a goal without acting.
+
+```bash
+./run.sh resident run language --text "Move the red cube left for the repair workshop." --seed 2101
+./run.sh resident run language --text "Place it on the right for packing and shipping."
+./run.sh resident run language --text "Take it back to where things get fixed." --preview
+```
+
+Check `reference` and `goal`. Removing `--preview` runs a new interpretation and executes the result. An unresolved reference returns `ask` before any motion.
+
 ## What the experiments show
 
 | Question | Evidence | Scope |
@@ -99,8 +119,10 @@ The second task's `reference` should match the first task's `id`. The third task
 | Can speech interrupt a task? | All 9 stop commands worked among 45 synthetic Mandarin interruptions | Limited vocabulary. Heavy noise can require clarification |
 | Can the arm keep using earlier results? | **64/64** tasks on one workbench, including 10 corrections in 7.7 minutes | Accelerated local control with bounded history |
 | Does the model notice incorrect placements? | **6/6** tasks passed on retest, including **3/3** corrections | Controlled errors with images and calibrated observations |
+| Can it retrieve a goal by meaning? | **9/10** after restart and **13/14** with 128 synthetic records | Each test had one unnecessary clarification and no wrong target selections |
+| Can it recover from multiple failures? | One stack task recovered from a missing frame and two wrong placements | Controlled errors. One rescan and two new grasps |
 | How well does this transfer? | **83/200** trials reached the LIBERO success condition using a skill menu | State-assisted, 40 tasks and 5 initial states per task. Longer sequences remain difficult |
 
 These are simulation experiments. Cameras run continuously during motion. The cloud model receives windows of still images per request. The reports include failed pilots so you can inspect where the controller stopped.
 
-[Resident traces](docs/resident.md)　·　[Latency, speech, manipulation and multitask results](docs/extended.md)
+[Semantic retrieval, recovery and endurance](docs/semantic.md)　·　[Resident traces](docs/resident.md)　·　[Latency, speech, manipulation and multitask results](docs/extended.md)

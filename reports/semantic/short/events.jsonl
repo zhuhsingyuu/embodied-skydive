@@ -1,0 +1,8 @@
+{"utc": "2026-12-17T15:41:18+00:00", "kind": "health", "time": 0.09, "agent_kib": 109292, "sim_kib": null, "tasks": 0}
+{"utc": "2026-12-17T15:41:28+00:00", "kind": "task", "episode": {"action": "left", "backend": "local", "fault": false, "attempts": [{"start_tick": 0, "before": "table", "skills": ["approach", "grasp", "lift", "left"], "completed": ["approach", "grasp", "lift", "left"], "execution": "done", "end_tick": 397, "after": "left", "review": "ACCEPT", "decision": "verified", "score": true}], "goal": "left", "reference": null, "id": 1, "scene": 1, "status": "verified", "requests": 0, "elapsed_s": 9.465}}
+{"utc": "2026-12-17T15:41:28+00:00", "kind": "health", "time": 9.56, "agent_kib": 114544, "sim_kib": 904244, "tasks": 1}
+{"utc": "2026-12-17T15:41:48+00:00", "kind": "health", "time": 30.09, "agent_kib": 114544, "sim_kib": 904244, "tasks": 1}
+{"utc": "2026-12-17T15:41:55+00:00", "kind": "task", "episode": {"action": "opposite", "backend": "local", "fault": false, "attempts": [{"start_tick": 397, "before": "left", "skills": ["approach", "grasp", "lift", "right"], "completed": ["approach", "grasp", "lift", "right"], "execution": "done", "end_tick": 794, "after": "right", "review": "ACCEPT", "decision": "verified", "score": true}], "goal": "right", "reference": 1, "id": 2, "scene": 1, "status": "verified", "requests": 0, "elapsed_s": 7.161}}
+{"utc": "2026-12-17T15:41:55+00:00", "kind": "health", "time": 37.25, "agent_kib": 114544, "sim_kib": 904248, "tasks": 2}
+{"utc": "2026-12-17T15:42:13+00:00", "kind": "health", "time": 55.09, "agent_kib": 114544, "sim_kib": 904248, "tasks": 2}
+{"utc": "2026-12-17T15:42:13+00:00", "kind": "health", "time": 55.09, "agent_kib": 114544, "sim_kib": 904248, "tasks": 2}
