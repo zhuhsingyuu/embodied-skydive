@@ -1,65 +1,69 @@
-<p align="center"><img src="assets/cover.svg" width="100%" alt="Embodied Skydive · Redirect a grasp in motion using visual history"></p>
-<p align="center"><a href="README.md">简体中文</a>　／　<a href="#quick-start">Quick start</a>　／　<a href="reports/bailian.csv">Model runs</a>　／　<a href="reports/paired.csv">Offline checks</a>　／　<a href="ROADMAP.md#english-summary">Roadmap</a></p>
+<p align="center"><img src="assets/cover.svg" alt="Embodied Skydive" width="100%"></p>
 
-## “Wait. Put it back where it was.”
+<p align="center"><a href="README.md">简体中文</a>　·　<b>English</b>　 |　 <a href="#quick-start">Quick start</a>　·　<a href="reports/replication/stream.csv">Results</a>　·　<a href="CONTRIBUTING.md">Contributing</a>　·　<a href="LICENSE">Apache-2.0</a></p>
 
-The gripper is carrying a red block toward C when the instruction changes. Can it return the block to its original pad? What happens if a book is now in the way?
+**“Wait. Put it back where it was.”** A robot is already moving. How quickly does it stop, which observation tells it where to return the cube, and what happens if the destination becomes blocked?
 
-| [Clear destination](reports/vision-return.mp4) | [Occupied destination](reports/vision-blocked.mp4) |
-| --- | --- |
-| ![The gripper redirects the cube to B](assets/return.gif) | ![The gripper waits while a blue book covers B](assets/blocked.gif) |
-| The controller releases the block 1.09 mm from the center of B. | The model asks for clarification while the gripper holds the block. |
+Embodied Skydive is a simulation project for interruptible manipulation. DeepSeek selects skills for a three-axis gripper. The Panda experiments isolate perception, grasp orientation and coordinated lifting using separate, scripted controllers.
 
-Both clips show DeepSeek V4.1 Flash in simulation with start B and seed 7. Previews skip setup and show the oblique camera at about 1.5× speed. Follow the links for both views at simulation speed.
-
-[![Two cubes placed on opposite pads](assets/sorting.gif)](reports/sorting.mp4)
-
-**[Two-object sorting](reports/sorting.mp4)** · Given a single pair of views, the model identifies the cube on the left and plans the order and destinations for both blocks.
-
-## Moving while the model is still generating
-
-In [12 matched pairs](reports/stream-paired.csv), the streaming controller started moving before the reply ended in all 12 trials. It started earlier in 9 pairs, with a median paired reduction of 82 ms. Median time to first motion was 618 ms. Two trials in the wait-for-completion group failed. This sample is too small to infer a reliability difference.
-
-Run `./run.sh stream --case clear` for a temporary obstruction, or `./run.sh stream --matrix 2 --out runs/paired-local` for the offline comparison. Local inference processes every camera frame. Cloud monitoring uses recurring multi-image requests. A bounded visual index lets the model request an earlier frame by ID. [Five synthetic Mandarin replays](reports/stream-speech.csv) tested interruption, speculative planning and redirection. Physical hardware and live microphone latency remain untested. See the [streaming guide](docs/streaming.md).
-
-## How the original baseline works
-
-The runtime receives camera frames, the current instruction and structured observations. It cancels the current movement when a new instruction arrives. For a return request, the program selects a recorded frame by event and uses color detection at calibrated pads to identify the origin. The default mode includes both the retrieved image and the origin field. The image-only condition removes that field from the model input. The executor independently checks any proposed destination.
-
-The policy selects one of `pick`, `place`, `ask` or `done`. A Cartesian parallel gripper moves simulated blocks through contact and friction. The controller checks occupancy and grasp state before release. A separate scorer checks the final pose, velocity and jaw opening. The model receives snapshots at decisions and reviews. The simulator keeps running between calls.
-
-## Image-only recall and sorting
-
-| Test | Outcome | Scope |
+| [Visual recall](reports/vision-return.mp4) | [RGB-D stacking](reports/arms/rgbd-320.mp4) | [Two-arm lift](reports/arms/lift_firm-401.mp4) |
 | --- | --- | --- |
-| [Swap only the history image](reports/recall-action.csv) | 6/6 paired contexts | Swapping A for B changed the proposed target. No physical execution. |
-| [Image-only closed loop](reports/vision-action.csv) | 23/24 | Six successful returns, 17 correct clarification requests and one unsafe proposal rejected. |
-| [Two-object sorting](reports/sort-repeat.csv) | 12/12 | Both colors on the correct pads in the required order. |
-| [Injected refusal](reports/refusal.csv) | 6/6 | The script injects an invalid placement. Only the clarification uses the model. |
+| ![Return](assets/return.gif) | ![Stack](assets/rgbd-320.gif) | ![Lift](assets/lift_firm-401.gif) |
+| Redirect a grasp using an earlier frame | Select a grasp axis using the neighboring cube | Test whether a lift lasts half a second |
 
-The program selects the historical frame by event. The system still provides current occupancy information and checks each placement before execution. [All rounds and caveats](docs/vision.md) · [Roadmap](ROADMAP.md) · [Model integration](docs/deepseek.md)
+The previews are sped up. Follow the column headers for full videos.
 
-## Earlier baseline
+## When does motion start?
 
-Across two starts, three position seeds and six conditions, the model completed **17 of 18 placement tasks** and **15 of 18 hold-and-ask tasks**. The executor [rejected an occupied destination](reports/rejected.mp4) once. Three post-grasp reviews failed validation. All four count as failures. The deterministic offline policy passed all 36 software checks.
+[72 new matched pairs](reports/replication/stream.csv) covered six tasks and twelve seeds. Both conditions used DeepSeek V4.1 Flash 1214 with SSE. One dispatched each validated command as soon as it was complete. The other waited for the entire reply.
 
-This small experiment uses a single object, fixed pads, scripted interruptions and explicit state fields. It does not establish independent visual recall or real-world safety.
+| Measure | Incremental | Wait for completion |
+| --- | ---: | ---: |
+| Moving before reply ended | 71/72 | 0/72 |
+| First motion, median | 604 ms | 689 ms |
+| First motion, p95 | 967 ms | 943 ms |
+| Completed after temporary obstruction | 8/12 | 11/12 |
+| All tasks passed | 67/72 | 70/72 |
+
+![72 matched time differences](assets/latency.svg)
+
+Incremental dispatch started earlier in **49 pairs**, with a median paired reduction of **68 ms**. The seed-cluster bootstrap interval was 26–118 ms. Execution order affected the estimate. A lower median did not carry over to the slowest trials or overall task completion. See the [seven failures and protocol](docs/replication.md) and [event traces](reports/replication/events.json.gz).
+
+Local vision runs on every frame at about 14.6 Hz. Remote monitoring uses rolling image windows and returned about 0.82 valid replies per second. The model can request a prior frame from a bounded visual index. [Five synthetic Mandarin replays](reports/stream-speech.csv) tested interruption and speculative planning. Hardware, live microphone latency and unrestricted speech remain untested.
 
 ## Quick start
 
-Use Linux x86_64 with Python 3.12 and working EGL. Recording uses DejaVu Sans. Setup downloads dependencies. The following runs use local rules and require no API key.
+Check all 494 new trials offline with Python 3.10+ and the standard library.
 
 ```bash
 git clone https://github.com/zhuhsingyuu/embodied-skydive.git
 cd embodied-skydive
-./setup.sh
-./run.sh --scenario return --start B --seed 7 --record
-./run.sh sort --layout cross --record
-./run.sh test
-./run.sh paired
+python3 scripts/evidence.py
 ```
 
-Use `./setup.sh --bootstrap` for a project-local Python on Linux x86_64. For a manual interruption, run `./run.sh --scenario transfer --interactive` and type `return` while carrying the block. Replays and scores are saved under `runs/`.
+Run the local gripper on Linux x86_64 with Python 3.12 and EGL. Use `./setup.sh --bootstrap` for a project-local Python. In interactive mode, type `return`, `stop`, `A`, `B` or `C` and press Enter.
+
+```bash
+./setup.sh
+./run.sh stream --case clear --out runs/clear.json
+./run.sh stream --interactive
+./run.sh test
+```
+
+## Independent arm benchmarks
+
+Use a separate Python 3.10 environment and NVIDIA EGL. The RGB-D controller estimates both cube poses from a single calibrated image pair before motion. It assumes known sizes, colors and table height. The dual-arm controller reads simulated handle positions.
+
+```bash
+./benchmarks/arms/setup.sh
+./benchmarks/arms/run.sh --seed 320 --modes fixed rgbd --record --out runs/stack
+./benchmarks/arms/run.sh --seed 401 --modes lift lift_firm --record --out runs/lift
+```
+
+- **Stacking** succeeded on 50/50 layouts with neighbor-aware grasping and 49/50 using the default cube axis. See the [failure](reports/arms/fixed-320.mp4) and [success](reports/arms/rgbd-320.mp4) for the same starting layout.
+- **Lifting** passed the final-frame test on all 50 fresh layouts with both controllers. Requiring ten consecutive successful samples at 20 Hz changed the counts to 2/50 and 50/50. Only the normalized translation limit during the final hold changed, from 0.20 to 0.40. [Inspect each sample](reports/replication/hold.csv).
+
+[Arm protocol](benchmarks/arms/README.md) · [Earlier image swap test](reports/recall-action.csv) · [Two-object sorting](reports/sorting.mp4) · [Speech setup](docs/streaming.md) · [Attribution](docs/attribution.md)
 
 <details>
 <summary>Optional paid run with Alibaba Cloud Model Studio</summary>
@@ -69,7 +73,7 @@ The Beijing endpoint receives simulation images, state and task context. Replace
 ```bash
 export BAILIAN_BASE_URL='https://<workspace-id>.cn-beijing.maas.aliyuncs.com/compatible-mode/v1'
 read -rsp 'DashScope API key ' DASHSCOPE_API_KEY && echo
-DASHSCOPE_API_KEY="$DASHSCOPE_API_KEY" ./run.sh --backend bailian --scenario return --start B --max-requests 8 --record
+DASHSCOPE_API_KEY="$DASHSCOPE_API_KEY" ./run.sh stream --backend bailian --case return --start B
 unset DASHSCOPE_API_KEY
 ./run.sh budget
 ```

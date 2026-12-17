@@ -18,14 +18,14 @@
     <path d="M52 59h24m-24 7h13m-13 7h6" fill="none" stroke="#63f1cf" stroke-width="4" stroke-linecap="round"/>
     <text x="94" y="72" font-size="16" font-weight="bold" letter-spacing="3" fill="#76efd1">ROBOTICS  /  SIMULATION</text>
     <text x="48" y="151" font-size="60" letter-spacing="-2" font-weight="bold" fill="#f2f7ff">Embodied <tspan fill="#76efd1">Skydive</tspan></text>
-    <text x="52" y="197" font-size="24" fill="#c2d6e9">Redirect a grasp in motion using visual history.</text>
+    <text x="52" y="197" font-size="24" fill="#c2d6e9">How quickly can a robot change its plan?</text>
     <g font-size="16" fill="#a4bbc9">
       <circle cx="58" cy="252" r="5" fill="#ff7968"/>
       <text x="76" y="258">DeepSeek V4.1 Flash</text>
       <path d="M271 242v20" stroke="#48667e"/>
       <text x="294" y="258">RGB-D</text>
       <path d="M374 242v20" stroke="#48667e"/>
-      <text x="397" y="258">Parallel gripper</text>
+      <text x="397" y="258">Gripper · Panda · Dual arm</text>
     </g>
     <g stroke-linejoin="round">
       <path d="M715 195l178 95 248-68V207L715 180Z" fill="#0c1d2d" stroke="#4f758a" stroke-width="2"/>

@@ -1,0 +1,7 @@
+Embodied Skydive
+Copyright 2026 Embodied Skydive contributors
+
+Original project code is distributed under the Apache License, Version 2.0.
+The project integrates MiniSkydive by MiG-NJU, distributed separately under
+Apache-2.0. The setup script fetches a pinned upstream revision and retains
+its license. See docs/attribution.md for dependencies, assets and provenance.
