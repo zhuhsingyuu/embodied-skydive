@@ -16,7 +16,7 @@
   <rect x="650" width="550" height="310" rx="22" fill="url(#dots)"/>
   <g font-family="DejaVu Sans,Arial,sans-serif">
     <path d="M52 59h24m-24 7h13m-13 7h6" fill="none" stroke="#63f1cf" stroke-width="4" stroke-linecap="round"/>
-    <text x="94" y="72" font-size="16" font-weight="bold" letter-spacing="3" fill="#76efd1">ROBOTICS  /  MUJOCO</text>
+    <text x="94" y="72" font-size="16" font-weight="bold" letter-spacing="3" fill="#76efd1">ROBOTICS  /  SIMULATION</text>
     <text x="48" y="151" font-size="60" letter-spacing="-2" font-weight="bold" fill="#f2f7ff">Embodied <tspan fill="#76efd1">Skydive</tspan></text>
     <text x="52" y="197" font-size="24" fill="#c2d6e9">Redirect a grasp in motion using visual history.</text>
     <g font-size="16" fill="#a4bbc9">

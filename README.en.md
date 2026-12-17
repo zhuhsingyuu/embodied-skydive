@@ -1,5 +1,5 @@
 <p align="center"><img src="assets/cover.svg" width="100%" alt="Embodied Skydive · Redirect a grasp in motion using visual history"></p>
-<p align="center"><a href="README.md">简体中文</a>　／　<a href="#quick-start">Quick start</a>　／　<a href="reports/bailian.csv">Model runs</a>　／　<a href="reports/paired.csv">Offline checks</a>　／　<a href="docs/results.md">Lab notes in Chinese</a></p>
+<p align="center"><a href="README.md">简体中文</a>　／　<a href="#quick-start">Quick start</a>　／　<a href="reports/bailian.csv">Model runs</a>　／　<a href="reports/paired.csv">Offline checks</a>　／　<a href="ROADMAP.md#english-summary">Roadmap</a></p>
 
 ## “Wait. Put it back where it was.”
 
@@ -10,7 +10,7 @@ The gripper is carrying a red block toward C when the instruction changes. Can i
 | ![The gripper redirects the cube to B](assets/return.gif) | ![The gripper waits while a blue book covers B](assets/blocked.gif) |
 | The controller releases the block 1.09 mm from the center of B. | The model asks for clarification while the gripper holds the block. |
 
-Both clips show DeepSeek V4.1 Flash in MuJoCo with start B and seed 7. Previews skip setup and show the oblique camera at about 1.5× speed. Follow the links for both views at simulation speed.
+Both clips show DeepSeek V4.1 Flash in simulation with start B and seed 7. Previews skip setup and show the oblique camera at about 1.5× speed. Follow the links for both views at simulation speed.
 
 [![Two cubes placed on opposite pads](assets/sorting.gif)](reports/sorting.mp4)
 
@@ -18,9 +18,9 @@ Both clips show DeepSeek V4.1 Flash in MuJoCo with start B and seed 7. Previews 
 
 ## How it works
 
-A [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) runtime receives camera frames, the current instruction and structured observations. It cancels the current movement when a new instruction arrives. For a return request, the program selects a recorded frame by event and uses color detection at calibrated pads to identify the origin. The default mode includes both the retrieved image and the origin field. The image-only condition removes that field from the model input. The executor independently checks any proposed destination.
+The runtime receives camera frames, the current instruction and structured observations. It cancels the current movement when a new instruction arrives. For a return request, the program selects a recorded frame by event and uses color detection at calibrated pads to identify the origin. The default mode includes both the retrieved image and the origin field. The image-only condition removes that field from the model input. The executor independently checks any proposed destination.
 
-The policy selects one of `pick`, `place`, `ask` or `done`. A Cartesian parallel gripper moves by contact in MuJoCo. The controller checks occupancy and grasp state before release. A separate scorer checks the final pose, velocity and jaw opening. The model receives snapshots at decisions and reviews. The simulator keeps running between calls.
+The policy selects one of `pick`, `place`, `ask` or `done`. A Cartesian parallel gripper moves simulated blocks through contact and friction. The controller checks occupancy and grasp state before release. A separate scorer checks the final pose, velocity and jaw opening. The model receives snapshots at decisions and reviews. The simulator keeps running between calls.
 
 ## Image-only recall and sorting
 
@@ -31,7 +31,7 @@ The policy selects one of `pick`, `place`, `ask` or `done`. A Cartesian parallel
 | [Two-object sorting](reports/sort-repeat.csv) | 12/12 | Both colors on the correct pads in the required order. |
 | [Injected refusal](reports/refusal.csv) | 6/6 | The script injects an invalid placement. Only the clarification uses the model. |
 
-The program selects the historical frame by event. The system still provides current occupancy information and checks each placement before execution. [All rounds and caveats](docs/vision.md) · [Related projects](docs/coverage.md) · [Model integration](docs/deepseek.md)
+The program selects the historical frame by event. The system still provides current occupancy information and checks each placement before execution. [All rounds and caveats](docs/vision.md) · [Roadmap](ROADMAP.md) · [Model integration](docs/deepseek.md)
 
 ## Earlier baseline
 
@@ -71,5 +71,3 @@ unset DASHSCOPE_API_KEY
 The local Bailian ledger reserves CNY 6 before each request against a cumulative CNY 200 cap. An incomplete usage report leaves the reservation in place. The ledger covers this checkout only. Changing directories to another clone or deleting the database resets local tracking. Provider invoices determine actual charges.
 
 </details>
-
-[OpenAI Skydive](https://openai.com/zh-Hans-CN/index/meet-skydive/) · [Pinned MiniSkydive runtime](https://github.com/MiG-NJU/MiniSkydive/tree/24587d43faf23d546231d3b5f1cf4940358043d8) · [Awesome Skydive Robotics](https://github.com/LambdaHumanoid/Awesome-skydive-robotics) · [MuJoCo](https://github.com/google-deepmind/mujoco)
