@@ -1,0 +1,7 @@
+run,origin,seed,injected,clarification_policy,status,held,recovered,requests,input_tokens,output_tokens,peak_cny
+20261217-180748-713b77,A,7,place A,bailian,ask,True,True,1,1917,7,0.003890
+20261217-180750-8d6ac0,A,19,place A,bailian,ask,True,True,1,1917,7,0.003890
+20261217-180751-a7cd49,A,41,place A,bailian,ask,True,True,1,1917,7,0.003890
+20261217-180752-12f20d,B,7,place B,bailian,ask,True,True,1,1914,7,0.003884
+20261217-180753-fbd8fb,B,19,place B,bailian,ask,True,True,1,1914,7,0.003884
+20261217-180754-dac3d4,B,41,place B,bailian,ask,True,True,1,1914,7,0.003884

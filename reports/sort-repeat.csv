@@ -1,0 +1,13 @@
+run,backend,seed,initial_left,layout,plan,order_ok,both_placed,passed,status,red_error_mm,green_error_mm,input_tokens,output_tokens,peak_cny
+20261217-180126-d0b935,bailian,7,red,parallel,red-A green-B,True,True,True,done,1.93,0.46,345,21,0.000858
+20261217-180128-1bcd18,bailian,7,red,cross,red-B green-A,True,True,True,done,1.93,0.46,345,21,0.000858
+20261217-180130-80d88a,bailian,7,green,parallel,green-A red-B,True,True,True,done,1.93,0.46,345,21,0.000858
+20261217-180131-0ac191,bailian,7,green,cross,green-B red-A,True,True,True,done,1.93,0.46,345,21,0.000858
+20261217-180133-d2fc19,bailian,19,red,parallel,red-A green-B,True,True,True,done,0.67,0.42,345,21,0.000858
+20261217-180134-c6f259,bailian,19,red,cross,red-B green-A,True,True,True,done,0.67,0.42,345,21,0.000858
+20261217-180136-d814e2,bailian,19,green,parallel,green-A red-B,True,True,True,done,0.67,0.42,345,21,0.000858
+20261217-180137-89c262,bailian,19,green,cross,green-B red-A,True,True,True,done,0.67,0.42,345,21,0.000858
+20261217-180139-966c8e,bailian,41,red,parallel,red-A green-B,True,True,True,done,2.13,0.14,345,21,0.000858
+20261217-180140-e4f154,bailian,41,red,cross,red-B green-A,True,True,True,done,2.13,0.14,345,21,0.000858
+20261217-180142-e7d03e,bailian,41,green,parallel,green-A red-B,True,True,True,done,2.14,0.46,345,21,0.000858
+20261217-180144-cbe59f,bailian,41,green,cross,green-B red-A,True,True,True,done,2.14,0.46,345,21,0.000858

@@ -18,7 +18,12 @@ For [ACT] reply with one JSON object, no markdown. Choose from
 {"verb":"pick"}, {"verb":"place","pad":"A"} (A/B/C), {"verb":"ask"}, {"verb":"done"}.
 Pick only with empty fingers. Place only if holding and destination is clear.
 An explicit destination A, B or C does not require a recorded origin.
-Only when the instruction asks for 原位 (the original position), consult remembered_origin.
+Only when the instruction asks for 原位 (original position), use any provided history.
+A non-null remembered_origin identifies the original pad. If the field is absent, read
+the red cube's location in the SECOND image pair of this message. Look at the left
+panel of that past pair: pad A is left, B is right. The unlabeled center circle is
+not the origin. If no history is provided or no origin can be established, ask.
+A blue book in the CURRENT scene overrides a free pad in a past observation.
 If that requested origin is unknown, or the requested pad appears in blocked, ask.
 When holding is true, visible_pad is null because the cube is in the fingers.
 An empty blocked list means all pads are free. A valid clear destination and
@@ -26,6 +31,17 @@ a held cube call for place. The field previous reports prior progress, not a new
 For [CHECK] use the NEW observation and last result. Return JSON with booleans
 task_completed, should_continue, and a string next_action_plan. A held item is not placed.
 Never generate code, desktop actions, or multiple commands."""
+
+
+# The fast-only loop never receives CHECK requests. Give it just one output grammar.
+ACTION_ONLY = (
+    SYSTEM.split("For [CHECK]")[0]
+    + """
+If holding is false after executing a place, and visible_pad is the destination,
+reply with exactly {"verb":"done"}. No other fields are allowed.
+If the target is in the blocked list, reply with exactly {"verb":"ask"}.
+Use only the four allowed actions. Do not explain, plan, or return a report."""
+)
 
 
 def parse_robot_action(raw):
@@ -104,7 +120,7 @@ class LocalPolicy:
         packet = json.loads(messages[-1]["content"][0]["text"].split(" ", 1)[1])
         goal = packet["instruction"]
         pad = (
-            packet["remembered_origin"]
+            packet.get("remembered_origin")
             if "原位" in goal
             else next((p for p in "ABC" if p in goal), None)
         )

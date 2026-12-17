@@ -47,22 +47,28 @@ class View:
 
 
 class Table:
-    def __init__(self, seed: int, start: str):
-        self.model = mj.MjModel.from_xml_path(
-            str(Path(__file__).with_name("table.xml"))
+    @staticmethod
+    def scene():
+        return mj.MjModel.from_xml_path(str(Path(__file__).with_name("table.xml")))
+
+    def initialize_blocks(self, seed, start):
+        xy = PADS.get(start, STAGE) + np.random.default_rng(seed).uniform(
+            -0.008, 0.008, 2
         )
+        self.d.joint("block_joint").qpos[:2] = xy
+
+    def __init__(self, seed: int, start: str):
+        self.model = self.scene()
+        self.tracking = "red"
         self.d = mj.MjData(self.model)
         self.renderer = mj.Renderer(self.model, height=H, width=W)
         self.fx = H / (2 * math.tan(math.radians(self.model.camera("top").fovy[0]) / 2))
         # Fixture initialization only. The free object evolves exclusively by contact afterwards.
-        xy = PADS.get(start, STAGE) + np.random.default_rng(seed).uniform(
-            -0.008, 0.008, 2
-        )
+        self.initialize_blocks(seed, start)
         self.d.joint("x").qpos[0] = -0.23
         self.d.joint("y").qpos[0] = 0.14
         self.d.joint("z").qpos[0] = HIGH
         self.d.qpos[3:5] = OPEN
-        self.d.joint("block_joint").qpos[:2] = xy
         self.d.ctrl[:] = self.d.qpos[:5]
         mj.mj_forward(self.model, self.d)
         mj.mj_step(self.model, self.d, nstep=60)
@@ -113,7 +119,7 @@ class Table:
         return image
 
     def sense(self):
-        # Unproject pixels of the red top face using calibrated RGB + depth.
+        # Unproject pixels of the selected top face using calibrated RGB + depth.
         rgb = self.rgb("top")
         self.renderer.enable_depth_rendering()
         try:
@@ -121,7 +127,12 @@ class Table:
         finally:
             self.renderer.disable_depth_rendering()
         red, green, blue = rgb.astype(np.int16).transpose(2, 0, 1)
-        y, x = np.where((red > 80) & (red > green * 2) & (red > blue * 2))
+        if self.tracking == "green":
+            y, x = np.where((green > 80) & (green > red * 2) & (green > blue * 2))
+        elif self.tracking == "red":
+            y, x = np.where((red > 80) & (red > green * 2) & (red > blue * 2))
+        else:
+            raise ValueError("unknown object")
         block = None
         if len(x) > 35:
             z = depth[y, x]
@@ -211,10 +222,10 @@ class Table:
 
         await self.glide(0.8, xy=(-0.23, 0.14))
 
-    def score(self, target):
+    def score(self, target, body="block"):
         """Privileged pose is used only here, after the agent has finished."""
-        pos = self.d.body("block").xpos.copy()
-        speed = np.linalg.norm(self.d.joint("block_joint").qvel[:3])
+        pos = self.d.body(body).xpos.copy()
+        speed = np.linalg.norm(self.d.joint(body + "_joint").qvel[:3])
         distance = math.dist(pos[:2], PADS[target])
         return dict(
             target=target,

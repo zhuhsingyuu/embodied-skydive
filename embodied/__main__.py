@@ -30,6 +30,12 @@ def arguments(argv=None):
         choices=["transfer", "return", "blocked", "sham"],
         default="return",
     )
+    p.add_argument(
+        "--evidence",
+        choices=["both", "image", "state"],
+        default="both",
+        help="Show an archived image, the calibrated origin field, or both on return requests",
+    )
     p.add_argument("--start", choices=["A", "B"], default="A")
     p.add_argument("--seed", type=int, default=7)
     p.add_argument("--memory", choices=["real", "off", "placebo"], default="real")
@@ -41,6 +47,11 @@ def arguments(argv=None):
         type=int,
         default=None,
         help="optional cap, includes API fallback requests",
+    )
+    p.add_argument(
+        "--recover",
+        action="store_true",
+        help="After a blocked placement is denied, permit one clarification response, with all motion locked.",
     )
     p.add_argument("--no-reflect", action="store_true")
     p.add_argument("--out", type=Path, default=Path("runs"))
@@ -103,7 +114,16 @@ async def episode(args, policy=None):
         if recorder:
             recorder.event(event, kw)
 
-    session = NativeSession(t, policy, hist, args.memory, log, not args.no_reflect)
+    session = NativeSession(
+        t,
+        policy,
+        hist,
+        args.memory,
+        log,
+        not args.no_reflect,
+        evidence=args.evidence,
+        recover=args.recover,
+    )
     queue = asyncio.Queue()
     loop = asyncio.get_running_loop()
     listener = False
@@ -197,6 +217,9 @@ async def episode(args, policy=None):
             holding=held,
             expected_ask=expected_ask,
             passed=passed,
+            first_pass=passed and not session.denied,
+            recovered=bool(session.denied and status == "ask" and held),
+            denied_pad=session.denied,
             origin_read=session.origin,
             steps=session.step,
             **physical,

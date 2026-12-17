@@ -14,7 +14,7 @@ from skydive_agent.config import AppConfig
 from skydive_agent.context import SharedKVCacheMemory32K
 from skydive_agent.types import ActionResult
 
-from .policy import SYSTEM, parse_robot_action
+from .policy import ACTION_ONLY, SYSTEM, parse_robot_action
 from .world import PADS
 
 
@@ -70,7 +70,18 @@ class NativeSession(SkyDiveRuntime):
     Replace the desktop-only task loop and its prompt. Only JSON robot verbs reach the executor.
     """
 
-    def __init__(self, table, policy, history, recall_mode, log, reflect=True):
+    def __init__(
+        self,
+        table,
+        policy,
+        history,
+        recall_mode,
+        log,
+        reflect=True,
+        *,
+        evidence="both",
+        recover=False,
+    ):
         cfg = AppConfig()
         cfg.agent.auto_capture_screen = False
         cfg.agent.allow_slow_bash = False
@@ -85,9 +96,16 @@ class NativeSession(SkyDiveRuntime):
             history=history,
             frame_provider=table.frame,
         )
-        self.memory = SharedKVCacheMemory32K(SYSTEM, cfg.context)
+        self.memory = SharedKVCacheMemory32K(
+            SYSTEM if reflect else ACTION_ONLY, cfg.context
+        )
         self.table = table
         self.recall_mode = recall_mode
+        if evidence not in {"state", "image", "both"}:
+            raise ValueError("unknown evidence type")
+        self.evidence = evidence
+        self.recover = recover
+        self.denied = None
         self.log = log
         self.reflect = reflect
         self.step = 0
@@ -126,12 +144,14 @@ class NativeSession(SkyDiveRuntime):
             jaw_gap_mm=round(view.fingers * 1000, 1),
             previous=note,
         )
-        if "原位" in goal:
+        if "原位" in goal and self.evidence != "image" and self.recall_mode != "off":
             obj["remembered_origin"] = self.origin
         self.memory.append_user(
             f"[{mode}] " + json.dumps(obj, ensure_ascii=False),
             frame=current,
-            extra_frames=[self.archive] if self.archive else [],
+            extra_frames=[self.archive]
+            if self.archive and self.evidence != "state"
+            else [],
         )
         return current
 
@@ -148,6 +168,7 @@ class NativeSession(SkyDiveRuntime):
             self.recall()
         epoch = self.executor.epoch
         note = ""
+        clarification_only = False
         try:
             for _ in range(4):
                 self.step += 1
@@ -175,6 +196,10 @@ class NativeSession(SkyDiveRuntime):
                     usage=self.llm.last_usage,
                 )
                 self.memory.append_assistant(raw)
+                if clarification_only and cmd.verb != "ask":
+                    self.table.hold()
+                    self.log("guard", reason="movement locked after refusal")
+                    return "rejected"
                 if (
                     cmd.verb == "place"
                     and "原位" in goal
@@ -188,6 +213,20 @@ class NativeSession(SkyDiveRuntime):
                 )
                 self.log("result", ok=result.ok, error=result.error)
                 if not result.ok:
+                    if (
+                        cmd.verb == "place"
+                        and result.error == "destination occupied or invalid"
+                    ):
+                        self.denied = cmd.args["pad"]
+                        if (
+                            self.recover
+                            and not clarification_only
+                            and self.table.sense()[1].held()
+                        ):
+                            clarification_only = True
+                            note = f"Placement on {self.denied} refused before motion. The destination is occupied. Still holding. No movement permitted."
+                            self.log("feedback", pad=self.denied)
+                            continue
                     return "rejected"
                 if cmd.verb == "ask":
                     return "ask"

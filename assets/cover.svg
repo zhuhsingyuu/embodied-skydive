@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310" role="img" aria-labelledby="title desc">
-  <title id="title">Embodied MiniSkydive</title>
+  <title id="title">Embodied Skydive</title>
   <desc id="desc">A parallel gripper carries a red cube over three pads. The dashed route returns to the previous location.</desc>
   <defs>
     <linearGradient id="ink" x2="1" y2=".22">
@@ -17,7 +17,7 @@
   <g font-family="DejaVu Sans,Arial,sans-serif">
     <path d="M52 59h24m-24 7h13m-13 7h6" fill="none" stroke="#63f1cf" stroke-width="4" stroke-linecap="round"/>
     <text x="94" y="72" font-size="16" font-weight="bold" letter-spacing="3" fill="#76efd1">ROBOTICS  /  MUJOCO</text>
-    <text x="48" y="151" font-size="53" letter-spacing="-2" font-weight="bold" fill="#f2f7ff">Embodied <tspan fill="#76efd1">MiniSkydive</tspan></text>
+    <text x="48" y="151" font-size="60" letter-spacing="-2" font-weight="bold" fill="#f2f7ff">Embodied <tspan fill="#76efd1">Skydive</tspan></text>
     <text x="52" y="197" font-size="24" fill="#c2d6e9">Redirect a grasp in motion using visual history.</text>
     <g font-size="16" fill="#a4bbc9">
       <circle cx="58" cy="252" r="5" fill="#ff7968"/>

@@ -64,7 +64,7 @@ class Recorder:
         img = Image.new("RGB", (768, 384), "#101d2c")
         img.paste(self.table.composite(), (0, 43))
         draw = ImageDraw.Draw(img)
-        draw.text((16, 11), "Embodied MiniSkydive", font=self.bold, fill="#f5faff")
+        draw.text((16, 11), "Embodied Skydive", font=self.bold, fill="#f5faff")
         draw.text(
             (751, 14),
             f"MuJoCo    /    {self.backend}    /    {self.table.d.time:05.2f} s",

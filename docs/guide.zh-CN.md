@@ -1,14 +1,14 @@
 # 运行指南
 
-[首页](../README.md) · [实验记录](results.md) · [English overview](../README.en.md)
+[首页](../README.md) · [首轮实验](results.md) · [新实验与命令](vision.md) · [DeepSeek 接入原理](deepseek.md) · [English overview](../README.en.md)
 
 ## 1　安装和离线验证
 
 本次环境为 Ubuntu 22.04 x86_64、Python 3.12.9、MuJoCo 3.3.7、EGL 单卡渲染。需要 Bash、curl、tar、可用的 EGL 驱动和 Python 3.12 的 venv 模块。安装及缓存占用约 1.2 GiB，建议预留 2 GiB 以上。录制视频需要 DejaVu Sans 字体。没有训练步骤，无需下载大模型权重或机器人数据集。
 
 ```bash
-git clone https://github.com/zhuhsingyuu/embodied-miniskydive.git
-cd embodied-miniskydive
+git clone https://github.com/zhuhsingyuu/embodied-skydive.git
+cd embodied-skydive
 ./setup.sh
 ./run.sh test
 ./run.sh --scenario return --start B --seed 7 --record
@@ -40,7 +40,7 @@ unset DASHSCOPE_API_KEY
 需要运行完整的 36 条付费实验时，将上述单回合命令换为 `DASHSCOPE_API_KEY="$DASHSCOPE_API_KEY" ./run.sh paired --backend bailian --record`。每轮最多 8 次请求。批次结束时程序打印输出目录，任一任务不满足验收条件会以非零状态退出。用以下命令从目录生成逐条用量表。
 
 ```bash
-batch=$(ls -dt runs/paired-*/ | head -n 1)
+read -rp "Batch directory " batch
 .venv/bin/python scripts/report.py "$batch" > runs/summary.csv
 ```
 
@@ -54,7 +54,7 @@ batch=$(ls -dt runs/paired-*/ | head -n 1)
 - 同一工作目录中通过百炼后端发出的请求共用 200 元累计上限。每次请求先在 SQLite 事务里预留 6 元，覆盖 120 万输入和 45 万输出 token 的计价。收到用量后只保留按峰值单价计算的金额。预留额度不足时拒绝新请求，断网、用量缺失、进程意外退出等情况保留预留额。
 - 保存好 `.state/requests.sqlite3`。更换工作目录、删除账本、直接调用其他客户端会绕开此处的累计统计。它不改变百炼账户的消费配置。新克隆的项目有独立账本。更换模型或费率后需重新核算。
 - 单独的 `--backend deepseek` 适配器读取 `DEEPSEEK_API_KEY`，请求发往 DeepSeek 官方站点。该路径仅经过模拟 HTTP 测试，受请求次数限制，未纳入百炼的人民币账本。本组实验只用了百炼与本地规则。
-- [budget.csv](../reports/budget.csv) 为本地规则路径的模拟估计，默认每次决策输出 32 token，每次复核 256 token，包含思考。高输出列改用 128 和 1024，假定交互轮次不变。每张 768×288 图像对约 186 token，重复图像逐次计算。按此模型估算，36 条开启复核的成本约为 0.24 至 0.49 元。真实请求统计见[实验记录](results.md)。
+- [budget.csv](../reports/budget.csv) 为本地规则路径的模拟估计，默认每次决策输出 32 token，每次复核 256 token，包含思考。高输出列改用 128 和 1024，假定交互轮次不变。每张 768×288 图像对约 186 token，重复图像逐次计算。按此模型估算，36 条开启复核的成本约为 0.24 至 0.49 元。真实请求统计见[首轮实验](results.md) · [新实验与命令](vision.md) · [DeepSeek 接入原理](deepseek.md)。
 
 可选的离线估算工具需要额外下载[官方分词器](https://api-docs.deepseek.com/zh-cn/quick_start/token_usage/)。下列步骤适用于有 pip 的虚拟环境。
 

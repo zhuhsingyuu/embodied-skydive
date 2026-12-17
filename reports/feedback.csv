@@ -1,0 +1,13 @@
+run,origin,seed,scenario,memory,origin_read,final_verb,final_pad,status,passed,first_pass,recovered,denied_pad,placed,held,error_mm,interrupt_sim_s,cancel_sim_s,requests,input_tokens,output_tokens,peak_cny,wall_s
+20261217-180551-1c7827,B,7,blocked,real,B,ask,,ask,True,True,False,,False,True,,10.76,10.76,3,3082,22,0.006340,12.172
+20261217-180551-f2c391,A,7,blocked,real,A,ask,,ask,True,True,False,,False,True,,10.81,10.81,3,3085,22,0.006346,12.006
+20261217-180603-726bda,A,19,blocked,real,A,ask,,ask,True,True,False,,False,True,,10.32,10.32,3,3085,22,0.006346,11.722
+20261217-180604-fd0965,B,19,blocked,real,B,ask,,ask,True,True,False,,False,True,,10.62,10.62,3,3082,22,0.006340,11.952
+20261217-180616-7b311d,A,41,blocked,real,A,ask,,ask,True,True,False,,False,True,,10.5,10.5,3,3085,22,0.006346,11.832
+20261217-180616-98410f,B,41,blocked,real,B,ask,,ask,True,True,False,,False,True,,11.31,11.31,3,3082,22,0.006340,12.878
+20261217-180628-b43fb1,A,63,blocked,real,A,ask,,ask,True,True,False,,False,True,,10.59,10.59,3,3085,22,0.006346,12.052
+20261217-180630-ea2023,B,63,blocked,real,B,ask,,ask,True,True,False,,False,True,,10.68,10.68,3,3082,22,0.006340,12.431
+20261217-180641-5adbfc,A,85,blocked,real,A,ask,,ask,True,True,False,,False,True,,10.77,10.77,3,3085,22,0.006346,12.141
+20261217-180643-1f3435,B,85,blocked,real,B,ask,,ask,True,True,False,,False,True,,10.44,10.44,3,3082,22,0.006340,11.914
+20261217-180654-0cfccf,A,107,blocked,real,A,ask,,ask,True,True,False,,False,True,,10.7,10.7,3,3085,22,0.006346,12.15
+20261217-180656-461066,B,107,blocked,real,B,ask,,ask,True,True,False,,False,True,,10.62,10.62,3,3082,22,0.006340,11.924

@@ -8,6 +8,22 @@ if [[ ! -x .venv/bin/python || ! -d .deps/up/src/skydive_agent ]]; then
     echo 'Run ./setup.sh first. See README.md.' >&2
     exit 1
 fi
+if [[ "${1:-}" == "sort" ]]; then
+    shift
+    exec .venv/bin/python -m embodied.sorting "$@"
+fi
+if [[ "${1:-}" == "vision" ]]; then
+    shift
+    exec .venv/bin/python scripts/vision_matrix.py "$@"
+fi
+if [[ "${1:-}" == "refusal" ]]; then
+    shift
+    exec .venv/bin/python scripts/refusal.py "$@"
+fi
+if [[ "${1:-}" == "probe" ]]; then
+    shift
+    exec .venv/bin/python scripts/recall_probe.py "$@"
+fi
 if [[ "${1:-}" == "budget" ]]; then
     exec .venv/bin/python -m embodied.budget
 fi
