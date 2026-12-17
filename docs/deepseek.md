@@ -1,5 +1,7 @@
 # DeepSeek 在哪里接管决策？
 
+> 本文保留早期实验。单臂与双臂接入模型后的结果见 [Panda 集成评测](panda.md)。
+
 [首页](../README.md) · [运行指南](guide.zh-CN.md) · [看实验](vision.md)
 
 [OpenAI Skydive](https://openai.com/zh-Hans-CN/index/meet-skydive/) 提供实时交互的设计参考。[MiniSkydive](https://github.com/MiG-NJU/MiniSkydive/tree/24587d43faf23d546231d3b5f1cf4940358043d8) 是独立的桌面智能体实现。它留出了兼容 OpenAI 消息格式的视觉模型接口。这里运行的是这个开源框架的具身适配，模型由阿里云百炼提供。没有修改 OpenAI 的产品或获取它的内部模型。

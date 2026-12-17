@@ -8,6 +8,12 @@ if [[ ! -x .venv/bin/python || ! -d .deps/up/src/skydive_agent ]]; then
     echo 'Run ./setup.sh first. See README.md.' >&2
     exit 1
 fi
+if [[ "${1:-}" == "panda" ]]; then
+    shift
+    export PYTHONPATH="$PYTHONPATH:$PWD/.deps/live/vosk"
+    export NUMBA_CACHE_DIR="$PWD/.deps/arms-cache"
+    exec .venv/bin/python -m embodied.panda "$@"
+fi
 if [[ "${1:-}" == "stream" ]]; then
     shift
     export PYTHONPATH="$PYTHONPATH:$PWD/.deps/live/vosk"

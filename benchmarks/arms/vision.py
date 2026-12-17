@@ -4,9 +4,8 @@ import cv2
 import numpy as np
 
 
-def observe(sim, side=768):
+def scan(sim, side=768, name="agentview"):
     # Camera parameters and depth calibration only. No object IDs or segmentation.
-    name = "agentview"
     cam = sim.model.camera_name2id(name)
     rgb, depth = sim.render(camera_name=name, height=side, width=side, depth=True)
     rgb = rgb[::-1].astype(float)
@@ -40,6 +39,26 @@ def observe(sim, side=768):
             raise ValueError("ambiguous top face")
         return np.array([*center, np.median(face[:, 2]) - edge / 2]), np.deg2rad(angle)
 
-    source, orientation = square((r > 1.5 * g) & (r > 1.5 * b) & (r > 35), 0.04)
-    target, _ = square((g > 1.35 * r) & (g > 1.35 * b) & (g > 30), 0.05)
-    return source, target, orientation
+    def find(mask, edge):
+        try:
+            return square(mask, edge)
+        except ValueError:
+            return None, None
+
+    source, orientation = find((r > 1.5 * g) & (r > 1.5 * b) & (r > 35), 0.04)
+    target, _ = find((g > 1.35 * r) & (g > 1.35 * b) & (g > 30), 0.05)
+    blue = (b > 1.65 * g) & (b > 1.65 * r) & (b > 65)
+    return (
+        rgb.astype(np.uint8),
+        source,
+        target,
+        orientation,
+        blue.sum() > side * side * 0.001,
+    )
+
+
+def observe(sim, side=768):
+    _, source, target, angle, _ = scan(sim, side)
+    if source is None or target is None:
+        raise ValueError("missing or ambiguous top face")
+    return source, target, angle

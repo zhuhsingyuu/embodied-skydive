@@ -1,5 +1,7 @@
 # 从听见改口到夹爪转向
 
+> 本文保留早期实验。单臂与双臂接入模型后的结果见 [Panda 集成评测](panda.md)。
+
 > 新增 [72 对复测](replication.md)覆盖 12 个新种子。本文保留第一批 12 对实验和合成语音测试，供对照。
 
 [首页](../README.md) · [24 轮逐项数据](../reports/stream-paired.csv) · [语音回放](../reports/stream-speech.csv) · [遮挡恢复复测](../reports/stream-clear.csv)

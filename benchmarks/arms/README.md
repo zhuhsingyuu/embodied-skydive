@@ -1,5 +1,7 @@
 # Panda 堆叠与双臂抬锅
 
+> 本文保留早期实验。单臂与双臂接入模型后的结果见 [Panda 集成评测](../../docs/panda.md)。
+
 [返回首页](../../README.md)　·　[控制代码](control.py)　·　[RGB-D 定位](vision.py)　·　[首批 250 轮](../../reports/replication/arms.csv)　·　[复测 100 轮](../../reports/replication/hold.csv)
 
 两套控制器均在 robosuite 1.4.1 中以 20 Hz 运行。这里单独检验抓取方向与双臂稳定性，没有调用语言模型。三轴夹爪的流式延迟结果不能外推到 Panda。
