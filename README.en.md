@@ -16,7 +16,13 @@ Both clips show DeepSeek V4.1 Flash in simulation with start B and seed 7. Previ
 
 **[Two-object sorting](reports/sorting.mp4)** · Given a single pair of views, the model identifies the cube on the left and plans the order and destinations for both blocks.
 
-## How it works
+## Moving while the model is still generating
+
+In [12 matched pairs](reports/stream-paired.csv), the streaming controller started moving before the reply ended in all 12 trials. It started earlier in 9 pairs, with a median paired reduction of 82 ms. Median time to first motion was 618 ms. Two trials in the wait-for-completion group failed. This sample is too small to infer a reliability difference.
+
+Run `./run.sh stream --case clear` for a temporary obstruction, or `./run.sh stream --matrix 2 --out runs/paired-local` for the offline comparison. Local inference processes every camera frame. Cloud monitoring uses recurring multi-image requests. A bounded visual index lets the model request an earlier frame by ID. [Five synthetic Mandarin replays](reports/stream-speech.csv) tested interruption, speculative planning and redirection. Physical hardware and live microphone latency remain untested. See the [streaming guide](docs/streaming.md).
+
+## How the original baseline works
 
 The runtime receives camera frames, the current instruction and structured observations. It cancels the current movement when a new instruction arrives. For a return request, the program selects a recorded frame by event and uses color detection at calibrated pads to identify the origin. The default mode includes both the retrieved image and the origin field. The image-only condition removes that field from the model input. The executor independently checks any proposed destination.
 

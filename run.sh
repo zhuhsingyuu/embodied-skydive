@@ -8,6 +8,11 @@ if [[ ! -x .venv/bin/python || ! -d .deps/up/src/skydive_agent ]]; then
     echo 'Run ./setup.sh first. See README.md.' >&2
     exit 1
 fi
+if [[ "${1:-}" == "stream" ]]; then
+    shift
+    export PYTHONPATH="$PYTHONPATH:$PWD/.deps/live/vosk"
+    exec .venv/bin/python -m embodied.stream "$@"
+fi
 if [[ "${1:-}" == "sort" ]]; then
     shift
     exec .venv/bin/python -m embodied.sorting "$@"

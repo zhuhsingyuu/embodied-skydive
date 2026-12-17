@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="325" viewBox="0 0 980 325" role="img" aria-labelledby="title desc">
+<title id="title">请放回原来的位置</title>
+<desc id="desc">语音回放实测。83 毫秒停稳，1.37 秒开始准备检索，2.77 秒识别确认，3.59 秒重新运动。</desc>
+<rect width="980" height="325" rx="20" fill="#102733"/>
+<g font-family="Inter, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#f5fcfc">
+<text x="34" y="44" font-size="23" font-weight="700">“请放回原来的位置”</text>
+<text x="943" y="42" text-anchor="end" font-size="15" fill="#afd0d3">中文语音回放　/　单次仿真　/　时间从声音触发算起</text>
+<g stroke="#36515b" stroke-dasharray="4 5">
+<path d="M155 78V277 M355 78V277 M555 78V277 M755 78V277 M955 78V277"/>
+</g>
+<g font-size="16" fill="#d8e8ed">
+<text x="34" y="113">音频输入</text><text x="34" y="176">历史检索</text><text x="34" y="241">夹爪运动</text>
+</g>
+<g fill="#213f4c">
+<rect x="155" y="89" width="800" height="36" rx="7"/>
+<rect x="155" y="152" width="800" height="36" rx="7"/>
+<rect x="155" y="217" width="800" height="36" rx="7"/>
+</g>
+<rect x="155" y="89" width="379" height="36" rx="7" fill="#81dcce"/>
+<path d="M534 107H708 M708 87V127" stroke="#81dcce" stroke-width="2"/>
+<rect x="428" y="152" width="280" height="36" rx="7" fill="#f5c571"/>
+<rect x="711" y="152" width="159" height="36" rx="7" fill="#e9a95a"/>
+<rect x="155" y="217" width="17" height="36" rx="5" fill="#f38c71"/>
+<rect x="872" y="217" width="83" height="36" rx="7" fill="#81dcce"/>
+<g font-size="15.5" font-weight="600" fill="#112835">
+<text x="174" y="113">检测到声音　→　1.90 s 末个超阈值音频块</text>
+<text x="446" y="176">1.37 s　准备历史检索</text>
+<text x="726" y="176">读原图并核验</text>
+<text x="888" y="241">转向 A</text>
+</g>
+<g font-size="16">
+<text x="721" y="113" fill="#81dcce">2.77 s　指令确认</text>
+<text x="184" y="241">83 ms　停稳并保持抓取</text>
+<text x="858" y="241" text-anchor="end" fill="#81dcce">3.59 s　恢复运动</text>
+</g>
+<g text-anchor="middle" font-size="14.5" fill="#afd0d3">
+<text x="155" y="298">0</text><text x="355" y="298">1 s</text><text x="555" y="298">2 s</text><text x="755" y="298">3 s</text><text x="955" y="298">4 s</text>
+</g>
+</g>
+</svg>

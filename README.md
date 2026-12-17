@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/cover.svg" width="100%" alt="Embodied Skydive · 使用历史画面改变夹爪的搬运目标"></p>
 <p align="center">
-  <a href="README.en.md">English</a>　／　<a href="#快速运行">快速运行</a>　／　<a href="docs/deepseek.md">DeepSeek 如何接入</a>　／　<a href="docs/vision.md">实验与失败分析</a>　／　<a href="ROADMAP.md">实验路线</a>
+  <a href="README.en.md">English</a>　／　<a href="#快速运行">快速运行</a>　／　<a href="docs/streaming.md">流式控制</a>　／　<a href="docs/deepseek.md">DeepSeek 如何接入</a>　／　<a href="docs/vision.md">实验与失败分析</a>　／　<a href="ROADMAP.md">实验路线</a>
 </p>
 
 ## “等一下，把它放回刚才的位置。”
@@ -32,6 +32,14 @@ DeepSeek 从历史画面认出 B 区。夹爪转向，放回后中心误差 1.09
 
 <sub>三段均为 DeepSeek V4.1 Flash 控制仿真夹爪时的录屏。动图约 1.5 倍速，前两段略去场景准备。点击可查看俯视与斜视同步回放。</sub>
 
+## 机器人能在模型说完前动起来吗？
+
+在 [12 对百炼实验](reports/stream-paired.csv)中，逐条执行的 12 轮都在模型结束回复前开始运动。与等待完整回复相比，9 对更早启动，**按同一任务配对计算，启动时间差的中位数为 82 毫秒**。从下达初始任务到开始运动的中位数是 618 毫秒。
+
+[![一次语音改口，从检测到声音到暂停旧动作、重新规划和转向的实测时间线](assets/stream-timing.svg)](docs/streaming.md)
+
+这次改口在本地识别中文，检索和动作由 DeepSeek 决策。5 段合成语音测试中，从检测到声音到停稳的中位数为 83 毫秒。云端视觉通过滚动多帧请求更新，本地逐帧检查落点。**[查看运行方法、延迟分布和两次失败](docs/streaming.md)**
+
 ## 把当前画面固定，交换历史图
 
 同一只夹爪、同一张当前照片、同一句“放回原位”。只把第二张旧照片从“红块在 A”换成“红块在 B”。在六组配对输入中，模型都随照片改变了放置目标。程序没有把原位答案写进这些请求。
@@ -49,7 +57,7 @@ DeepSeek 从历史画面认出 B 区。夹爪转向，放回后中心误差 1.09
 
 相机、夹爪状态与任务文字进入百炼上的 DeepSeek。模型选择技能，本地控制器检查占用和接触。物块实际落在哪里由仿真评分器判定。
 
-当前使用三轴平行夹爪、固定区域和预设历史事件。历史图由程序选取，当前占用仍由传感器处理。尚未验证模型自主检索长视频、语音打断或真实机器人。
+现有任务使用三轴平行夹爪和固定区域。上面的单图对照实验按事件调取照片。新增的 `stream` 模式允许模型从最近 60 仿真秒的候选画面中自行选帧，支持语音打断和临时遮挡恢复。实验范围限于仿真。
 
 下一步将把视觉控制接入七自由度 Panda，再开展 LIBERO 多任务评测。[查看实验设计与验收方式](ROADMAP.md)
 
@@ -61,6 +69,7 @@ Linux x86_64、Python 3.12、EGL 渲染。下列命令安装后使用离线规�
 git clone https://github.com/zhuhsingyuu/embodied-skydive.git
 cd embodied-skydive
 ./setup.sh
+./run.sh stream --case clear --out runs/clear.json
 ./run.sh --scenario return --start B --seed 7 --record
 ./run.sh sort --layout cross --record
 ./run.sh test
