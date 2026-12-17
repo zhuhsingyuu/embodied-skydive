@@ -207,6 +207,8 @@ class Servo:
         else:
             raise ValueError("invalid transition")
 
+    drive = staticmethod(command)
+
     def tick_once(self, msg):
         if msg.get("hold"):
             self.freeze()
@@ -227,12 +229,12 @@ class Servo:
                 self.phase = "releasing"
             self.jaw = grip
             self.age += 1
-            action = command(self.state, target, grip, self.angle, speed)
+            action = self.drive(self.state, target, grip, self.angle, speed)
         else:
             target = self.anchor
             if self.holding and not self.dual:
                 target = prev + (self.anchor - prev) * (8 / 18)
-            action = command(self.state, target, self.jaw, None, 0.4)
+            action = self.drive(self.state, target, self.jaw, None, 0.4)
         self.state, *_ = self.env.step(action)
         self.tick += 1
         v = float(np.linalg.norm(self.xyz() - prev, axis=1).max() * 20)

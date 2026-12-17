@@ -16,6 +16,8 @@ from .policy import Plan, decide
 
 
 class Bridge:
+    script = "benchmarks/arms/worker.py"
+
     async def start(self, args):
         binary = Path(".deps/arms/bin/python")
         if not binary.exists():
@@ -40,7 +42,7 @@ class Bridge:
         self.child = await asyncio.create_subprocess_exec(
             str(binary),
             "-u",
-            "benchmarks/arms/worker.py",
+            self.script,
             args.case,
             str(args.seed),
             str(args.record or ""),
