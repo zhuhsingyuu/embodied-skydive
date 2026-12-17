@@ -1,63 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="100" viewBox="0 0 620 100" role="img" aria-labelledby="title">
   <title id="title">Embodied Skydive</title>
-  <desc id="desc">A parallel gripper carries a red cube over three pads. The dashed route returns to the previous location.</desc>
-  <defs>
-    <linearGradient id="ink" x2="1" y2=".22">
-      <stop stop-color="#0b1628"/><stop offset="1" stop-color="#142e42"/>
-    </linearGradient>
-    <linearGradient id="board" x2=".6" y2="1">
-      <stop stop-color="#2d5364"/><stop offset="1" stop-color="#193247"/>
-    </linearGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="1" fill="#94c5d5" opacity=".22"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="310" rx="22" fill="url(#ink)"/>
-  <rect x="650" width="550" height="310" rx="22" fill="url(#dots)"/>
-  <g font-family="DejaVu Sans,Arial,sans-serif">
-    <path d="M52 59h24m-24 7h13m-13 7h6" fill="none" stroke="#63f1cf" stroke-width="4" stroke-linecap="round"/>
-    <text x="94" y="72" font-size="16" font-weight="bold" letter-spacing="3" fill="#76efd1">ROBOTICS  /  SIMULATION</text>
-    <text x="48" y="151" font-size="60" letter-spacing="-2" font-weight="bold" fill="#f2f7ff">Embodied <tspan fill="#76efd1">Skydive</tspan></text>
-    <text x="52" y="197" font-size="24" fill="#c2d6e9">How quickly can a robot change its plan?</text>
-    <g font-size="16" fill="#a4bbc9">
-      <circle cx="58" cy="252" r="5" fill="#ff7968"/>
-      <text x="76" y="258">DeepSeek V4.1 Flash</text>
-      <path d="M271 242v20" stroke="#48667e"/>
-      <text x="294" y="258">RGB-D</text>
-      <path d="M374 242v20" stroke="#48667e"/>
-      <text x="397" y="258">Gripper · Panda · Dual arm</text>
-    </g>
-    <g stroke-linejoin="round">
-      <path d="M715 195l178 95 248-68V207L715 180Z" fill="#0c1d2d" stroke="#4f758a" stroke-width="2"/>
-      <path d="M715 180L965 111 1141 207 893 275Z" fill="url(#board)" stroke="#7ba6b6" stroke-width="2"/>
-      <path d="M893 275v15" stroke="#4f758a" stroke-width="2"/>
-      <g stroke="#66e8c9" stroke-width="2" fill="#23726f">
-        <path d="M774 183l65-18 42 23-65 18Z"/>
-        <path d="M921 148l61-16 40 21-62 17Z"/>
-        <path d="M989 210l65-18 42 23-65 18Z"/>
-      </g>
-      <g fill="#e0fff6" text-anchor="middle" font-weight="bold" font-size="17">
-        <text x="826" y="191">A</text><text x="974" y="157">C</text><text x="1041" y="218">B</text>
-      </g>
-      <ellipse cx="922" cy="230" rx="31" ry="12" fill="#102233" stroke="#85a6bb" stroke-dasharray="4 4"/>
-      <g transform="translate(909,57)">
-        <path fill="#8daad0" d="M-10-57h21V0h-21Z"/>
-        <path fill="#cde3fa" d="M-10-57H1V0h-11Z"/>
-        <rect x="-25" y="-17" width="51" height="36" rx="6" fill="#9ebcd5"/>
-        <rect x="-25" y="-17" width="36" height="36" rx="6" fill="#e8f4ff"/>
-        <path stroke="#18b497" stroke-width="7" d="M-25 1h51"/>
-        <path fill="#8daad0" d="M-54 26l18-10h91v23l-17 9h-92Z"/>
-        <path fill="#e1edf8" d="M-54 26h92v22h-92Z"/>
-        <path fill="#566f89" d="M38 26l17-10v23l-17 9Z"/>
-        <path fill="#ffb4a1" d="M-28 65l31-9 25 13-32 10Z"/>
-        <path fill="#ff695c" d="M-28 65l24 14v32l-24-14Z"/>
-        <path fill="#de4553" d="M-4 79l32-10v32l-32 10Z"/>
-        <path fill="#a2c6e0" d="M-45 48h16v52h-16ZM28 48h15v52H28Z"/>
-      </g>
-    </g>
+  <style>
+    .ink { fill: #14233b }
+    .blue { fill: #2463db }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #edf4ff }
+      .blue { fill: #79b6ff }
+    }
+  </style>
+  <g transform="translate(5 5)">
+    <path class="blue" d="M6 22h67l-7.5 11H18l-6 11 12 17v15L2 48a7 7 0 0 1 0-8z"/>
+    <path fill="#4798fa" d="M27 5h36l-7.5 11h-36z"/>
+    <path class="blue" d="M71 38h13l3 5a7 7 0 0 1-.6 8L65 76V60l11-14z"/>
+    <path fill="#ff9a71" d="m44 48 15 8-15 8-15-8z"/>
+    <path fill="#fb694a" d="m29 59 14 7.5V83l-14-8z"/>
+    <path fill="#da443d" d="m59 59-14 7.5V83l14-8z"/>
   </g>
-  <g stroke-linecap="round" fill="none" stroke="#93ffde" stroke-width="3">
-    <path d="M964 124C1062 59 1126 129 1059 175" stroke-dasharray="6 9"/>
-    <path d="M1059 159l-3 19 19-1" stroke-linejoin="round"/>
-  </g>
+  <text x="108" y="69" font-family="Arial, Liberation Sans, sans-serif" font-size="60" font-weight="700" letter-spacing="-2.4"><tspan class="ink">Embodied</tspan><tspan class="blue" dx="13">Skydive</tspan></text>
 </svg>
