@@ -1,0 +1,589 @@
+{
+  "controller_hz": 20,
+  "clips": {
+    "voice": {
+      "result": {
+        "case": "stack",
+        "seed": 604,
+        "backend": "bailian",
+        "serial": false,
+        "visual_handles": false,
+        "fast": false,
+        "status": "done",
+        "passed": true,
+        "expected": "return",
+        "destination": "restore",
+        "requests": 3,
+        "contact": false,
+        "fallbacks": 0,
+        "stable": false,
+        "last_ten": "0000000000",
+        "lift_mm": 0.0,
+        "return_mm": 0.75,
+        "left_mm": 98.41,
+        "right_mm": 247.85,
+        "free_target": "right",
+        "stack_mm": 67.37,
+        "motion_ms": 781.558,
+        "act_ms": 760.824,
+        "early": true,
+        "dispatch_early": true,
+        "hold_ms": 20.305,
+        "settled_ms": 385.995,
+        "next_ms": 3383.9,
+        "redirect_motion_ms": 3393.925,
+        "prepare_lead_ms": 1158.69,
+        "recall_seq": 0,
+        "reused": true,
+        "elapsed_ms": 19224.478,
+        "frames": 190,
+        "camera_hz": 9.83,
+        "monitors": 0
+      },
+      "events": [
+        {
+          "ms": 760.876,
+          "tick": 15,
+          "epoch": 0,
+          "event": "act",
+          "skill": "approach",
+          "n": 1
+        },
+        {
+          "ms": 781.61,
+          "tick": 16,
+          "epoch": 0,
+          "event": "motion",
+          "skill": "approach"
+        },
+        {
+          "ms": 828.362,
+          "tick": 17,
+          "epoch": 0,
+          "event": "eos",
+          "n": 1
+        },
+        {
+          "ms": 4774.603,
+          "tick": 95,
+          "epoch": 0,
+          "event": "completed",
+          "skill": "approach"
+        },
+        {
+          "ms": 4816.685,
+          "tick": 95,
+          "epoch": 0,
+          "event": "act",
+          "skill": "grasp",
+          "n": 1
+        },
+        {
+          "ms": 4836.365,
+          "tick": 96,
+          "epoch": 0,
+          "event": "motion",
+          "skill": "grasp"
+        },
+        {
+          "ms": 5688.74,
+          "tick": 113,
+          "epoch": 0,
+          "event": "completed",
+          "skill": "grasp"
+        },
+        {
+          "ms": 5728.823,
+          "tick": 113,
+          "epoch": 0,
+          "event": "act",
+          "skill": "lift",
+          "n": 1
+        },
+        {
+          "ms": 5749.736,
+          "tick": 114,
+          "epoch": 0,
+          "event": "motion",
+          "skill": "lift"
+        },
+        {
+          "ms": 7465.168,
+          "tick": 148,
+          "epoch": 0,
+          "event": "completed",
+          "skill": "lift"
+        },
+        {
+          "ms": 7495.246,
+          "tick": 148,
+          "epoch": 0,
+          "event": "act",
+          "skill": "stack",
+          "n": 1
+        },
+        {
+          "ms": 7505.36,
+          "tick": 149,
+          "epoch": 0,
+          "event": "motion",
+          "skill": "stack"
+        },
+        {
+          "ms": 7769.088,
+          "tick": 154,
+          "epoch": 0,
+          "event": "cue"
+        },
+        {
+          "ms": 7810.129,
+          "tick": 155,
+          "epoch": 1,
+          "event": "hold",
+          "speed": 0.065433
+        },
+        {
+          "ms": 9161.616,
+          "tick": 181,
+          "epoch": 1,
+          "event": "prepare",
+          "n": 2,
+          "goal": "return"
+        },
+        {
+          "ms": 9948.541,
+          "tick": 196,
+          "epoch": 1,
+          "event": "eos",
+          "n": 2
+        },
+        {
+          "ms": 10320.306,
+          "tick": 203,
+          "epoch": 1,
+          "event": "final",
+          "goal": "return"
+        },
+        {
+          "ms": 10364.418,
+          "tick": 204,
+          "epoch": 1,
+          "event": "recall",
+          "seq": 0,
+          "candidates": [
+            0,
+            22,
+            44,
+            68,
+            90,
+            112,
+            136,
+            158,
+            180
+          ]
+        },
+        {
+          "ms": 11169.338,
+          "tick": 220,
+          "epoch": 1,
+          "event": "eos",
+          "n": 3
+        },
+        {
+          "ms": 11173.724,
+          "tick": 220,
+          "epoch": 1,
+          "event": "act",
+          "skill": "restore",
+          "n": 3
+        },
+        {
+          "ms": 11183.749,
+          "tick": 221,
+          "epoch": 1,
+          "event": "motion",
+          "skill": "restore"
+        },
+        {
+          "ms": 19182.399,
+          "tick": 379,
+          "epoch": 1,
+          "event": "completed",
+          "skill": "restore"
+        },
+        {
+          "ms": 19224.478,
+          "tick": 379,
+          "epoch": 1,
+          "event": "finish",
+          "status": "done"
+        }
+      ]
+    },
+    "first": [
+      {
+        "action": "language",
+        "backend": "bailian",
+        "fault": false,
+        "attempts": [
+          {
+            "start_tick": 0,
+            "before": "table",
+            "skills": [
+              "approach",
+              "grasp",
+              "lift",
+              "left"
+            ],
+            "completed": [
+              "approach",
+              "grasp",
+              "lift",
+              "left"
+            ],
+            "execution": "done",
+            "end_tick": 410,
+            "after": "left",
+            "review": "ACCEPT",
+            "decision": "verified",
+            "score": true
+          }
+        ],
+        "text": "把红色方块送到左侧，那里是故障品维修区。",
+        "operation": "left",
+        "candidates": 0,
+        "goal": "left",
+        "reference": null,
+        "id": 1,
+        "scene": 1,
+        "status": "verified",
+        "requests": 4,
+        "elapsed_s": 26.529
+      },
+      {
+        "action": "language",
+        "backend": "bailian",
+        "fault": false,
+        "attempts": [
+          {
+            "start_tick": 410,
+            "before": "left",
+            "skills": [
+              "approach",
+              "grasp",
+              "lift",
+              "right"
+            ],
+            "completed": [
+              "approach",
+              "grasp",
+              "lift",
+              "right"
+            ],
+            "execution": "done",
+            "end_tick": 819,
+            "after": "right",
+            "review": "ACCEPT",
+            "decision": "verified",
+            "score": true
+          }
+        ],
+        "text": "红块移到右侧，作为打包发货前的暂存点。",
+        "operation": "right",
+        "candidates": 1,
+        "goal": "right",
+        "reference": null,
+        "id": 2,
+        "scene": 1,
+        "status": "verified",
+        "requests": 4,
+        "elapsed_s": 25.059
+      }
+    ],
+    "second": [
+      {
+        "action": "language",
+        "backend": "bailian",
+        "fault": true,
+        "attempts": [
+          {
+            "start_tick": 0,
+            "before": "table",
+            "skills": [
+              "approach",
+              "grasp",
+              "lift",
+              "left"
+            ],
+            "completed": [
+              "approach",
+              "grasp",
+              "lift",
+              "right"
+            ],
+            "execution": "done",
+            "end_tick": 412,
+            "after": "right",
+            "review": "RETRY_LEFT",
+            "decision": "retry",
+            "score": false
+          },
+          {
+            "start_tick": 412,
+            "before": "right",
+            "skills": [
+              "approach",
+              "grasp",
+              "lift",
+              "left"
+            ],
+            "completed": [
+              "approach",
+              "grasp",
+              "lift",
+              "left"
+            ],
+            "execution": "done",
+            "end_tick": 823,
+            "after": "left",
+            "review": "ACCEPT",
+            "decision": "verified",
+            "score": true
+          }
+        ],
+        "text": "送回专门修理坏东西的那个位置。",
+        "operation": "repeat",
+        "candidates": 2,
+        "goal": "left",
+        "reference": 1,
+        "id": 3,
+        "scene": 1,
+        "status": "verified",
+        "requests": 6,
+        "elapsed_s": 50.537
+      }
+    ],
+    "dual": {
+      "result": {
+        "case": "dual",
+        "seed": 601,
+        "backend": "bailian",
+        "serial": false,
+        "visual_handles": true,
+        "fast": false,
+        "status": "done",
+        "passed": true,
+        "expected": "stable",
+        "destination": "raise",
+        "requests": 1,
+        "contact": true,
+        "fallbacks": 0,
+        "stable": true,
+        "last_ten": "1111111111",
+        "lift_mm": 158.43,
+        "motion_ms": 726.183,
+        "act_ms": 705.708,
+        "early": false,
+        "dispatch_early": true,
+        "hold_ms": null,
+        "settled_ms": null,
+        "next_ms": null,
+        "redirect_motion_ms": null,
+        "prepare_lead_ms": null,
+        "recall_seq": null,
+        "reused": false,
+        "elapsed_ms": 10773.897,
+        "frames": 107,
+        "camera_hz": 9.84,
+        "monitors": 0
+      },
+      "events": [
+        {
+          "ms": 705.778,
+          "tick": 14,
+          "epoch": 0,
+          "event": "act",
+          "skill": "align",
+          "n": 1
+        },
+        {
+          "ms": 721.507,
+          "tick": 14,
+          "epoch": 0,
+          "event": "eos",
+          "n": 1
+        },
+        {
+          "ms": 726.253,
+          "tick": 15,
+          "epoch": 0,
+          "event": "motion",
+          "skill": "align"
+        },
+        {
+          "ms": 5472.106,
+          "tick": 109,
+          "epoch": 0,
+          "event": "completed",
+          "skill": "align"
+        },
+        {
+          "ms": 5502.184,
+          "tick": 109,
+          "epoch": 0,
+          "event": "act",
+          "skill": "clamp",
+          "n": 1
+        },
+        {
+          "ms": 5525.956,
+          "tick": 110,
+          "epoch": 0,
+          "event": "motion",
+          "skill": "clamp"
+        },
+        {
+          "ms": 6590.865,
+          "tick": 131,
+          "epoch": 0,
+          "event": "completed",
+          "skill": "clamp"
+        },
+        {
+          "ms": 6617.946,
+          "tick": 131,
+          "epoch": 0,
+          "event": "act",
+          "skill": "raise",
+          "n": 1
+        },
+        {
+          "ms": 6646.19,
+          "tick": 132,
+          "epoch": 0,
+          "event": "motion",
+          "skill": "raise"
+        },
+        {
+          "ms": 6891.973,
+          "tick": 137,
+          "epoch": 0,
+          "event": "cue"
+        },
+        {
+          "ms": 10744.82,
+          "tick": 213,
+          "epoch": 0,
+          "event": "completed",
+          "skill": "raise"
+        },
+        {
+          "ms": 10773.897,
+          "tick": 213,
+          "epoch": 0,
+          "event": "finish",
+          "status": "done"
+        }
+      ]
+    },
+    "stack": [
+      {
+        "action": "stack",
+        "backend": "bailian",
+        "fault": false,
+        "attempts": [
+          {
+            "start_tick": 0,
+            "before": "table",
+            "skills": [
+              "approach",
+              "grasp",
+              "lift",
+              "stack"
+            ],
+            "completed": [
+              "approach",
+              "grasp",
+              "lift",
+              "right"
+            ],
+            "execution": "done",
+            "end_tick": 409,
+            "perception": {
+              "issue": "missing",
+              "decision": "RESCAN",
+              "tick": 409,
+              "result": "recovered"
+            },
+            "after": "right",
+            "review": "RETRY_STACK",
+            "decision": "retry",
+            "score": false
+          },
+          {
+            "start_tick": 409,
+            "before": "right",
+            "skills": [
+              "approach",
+              "grasp",
+              "lift",
+              "stack"
+            ],
+            "completed": [
+              "approach",
+              "grasp",
+              "lift",
+              "left"
+            ],
+            "execution": "done",
+            "end_tick": 819,
+            "after": "left",
+            "review": "RETRY_STACK",
+            "decision": "retry",
+            "score": false
+          },
+          {
+            "start_tick": 819,
+            "before": "left",
+            "skills": [
+              "approach",
+              "grasp",
+              "lift",
+              "stack"
+            ],
+            "completed": [
+              "approach",
+              "grasp",
+              "lift",
+              "stack"
+            ],
+            "execution": "done",
+            "end_tick": 1203,
+            "after": "stack",
+            "review": "ACCEPT",
+            "decision": "verified",
+            "score": true
+          }
+        ],
+        "goal": "stack",
+        "reference": null,
+        "challenge": "cascade",
+        "id": 4,
+        "scene": 1,
+        "status": "verified",
+        "requests": 7,
+        "elapsed_s": 68.987
+      }
+    ]
+  },
+  "local_endurance_snapshot": {
+    "timestamp_utc": "2026-12-17T23:56:22+00:00",
+    "uptime_s": 29706.09,
+    "verified": 100,
+    "recovered": 16,
+    "last_tick": 45060,
+    "period_s": 300,
+    "planned_tasks": 288,
+    "status": "running"
+  }
+}

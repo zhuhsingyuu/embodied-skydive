@@ -5,6 +5,8 @@
 <p align="center">
   <strong>Streaming robot control with DeepSeek</strong><br>
   <a href="README.md">简体中文</a>　·　English
+  <br><br>
+  <a href="reports/demo/Embodied-Skydive-60s.mp4"><strong>▶ Watch the 60-second demo · Mandarin narration and captions</strong></a>
 </p>
 
 **Embodied Skydive** connects DeepSeek to one or two simulated Panda arms. The arms can move while the model is still replying. Mid-task, you can redirect a grasped object with a spoken Mandarin instruction, or let the arm wait until a blocked destination clears. A resident mode checks each placement, repairs mistakes and remembers verified goals across tasks.
