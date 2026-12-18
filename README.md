@@ -6,7 +6,7 @@
   <strong>基于 DeepSeek 的流式机器人控制框架</strong><br>
   简体中文　·　<a href="README.en.md">English</a>
   <br><br>
-  <a href="reports/demo/Embodied-Skydive-60s.mp4"><strong>▶ 观看 60 秒演示 · 中文旁白与字幕</strong></a>
+  <a href="reports/demo/Embodied-Skydive-Voice-33s.mp4"><strong>▶ 33 秒原速语音交互</strong></a>　·　<a href="reports/demo/Embodied-Skydive-60s.mp4"><strong>▶ 观看 60 秒演示 · 中文旁白与字幕</strong></a>
 </p>
 
 **Embodied Skydive** 用 DeepSeek 控制仿真中的 Panda 机械臂。它让机械臂在模型还在生成后续指令时就开始运动。搬运途中可以用中文改口，放下物体后还能检查结果、纠正错放，并把成功的落点留给下一项任务。

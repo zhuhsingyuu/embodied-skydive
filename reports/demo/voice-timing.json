@@ -1,0 +1,416 @@
+{
+  "simulation": true,
+  "audio": "synthesized Mandarin, 16 kHz mono, 20 ms chunks",
+  "video_offset_ms": 2500,
+  "spoken_input": [
+    "请把红色方块放到右边。",
+    "改一下，放到左边。"
+  ],
+  "elapsed_ms": 23322.892,
+  "latencies_ms": {
+    "initial_confirmation_to_motion": 708.978,
+    "interruption_to_hold_sent": 28.642,
+    "interruption_to_hold_ack": 49.636,
+    "interruption_to_settled": 395.092,
+    "preparation_ahead_of_confirmation": 1187.645,
+    "second_confirmation_to_motion": 28.111,
+    "interruption_to_new_motion": 2893.904
+  },
+  "result": {
+    "seed": 604,
+    "backend": "bailian",
+    "requests": 2,
+    "passed": true,
+    "status": "done",
+    "destination": "left",
+    "left_mm": 0.9,
+    "right_mm": 340.12,
+    "contact": false,
+    "reused": true
+  },
+  "asr": [
+    {
+      "ms": 1053.396,
+      "text": "起码",
+      "final": false
+    },
+    {
+      "ms": 1376.593,
+      "text": "起码 红色",
+      "final": false
+    },
+    {
+      "ms": 2105.896,
+      "text": "起码 红色 方块",
+      "final": false
+    },
+    {
+      "ms": 2136.25,
+      "text": "起码 红色 方块 放到",
+      "final": false
+    },
+    {
+      "ms": 2370.572,
+      "text": "起码 红色 方块 放到 右边",
+      "final": false
+    },
+    {
+      "ms": 3751.184,
+      "text": "起码 红色 方块 放到 右边",
+      "final": true
+    },
+    {
+      "ms": 12973.602,
+      "text": "改 一下",
+      "final": false
+    },
+    {
+      "ms": 13662.272,
+      "text": "改 一下 放到",
+      "final": false
+    },
+    {
+      "ms": 14078.573,
+      "text": "改 一下 放到 左边",
+      "final": false
+    },
+    {
+      "ms": 15266.179,
+      "text": "改 一下 放到 左边",
+      "final": true
+    }
+  ],
+  "events": [
+    {
+      "ms": 0.052,
+      "tick": 0,
+      "epoch": 0,
+      "event": "ready"
+    },
+    {
+      "ms": 280.616,
+      "tick": 6,
+      "epoch": 0,
+      "event": "onset"
+    },
+    {
+      "ms": 280.62,
+      "tick": 6,
+      "epoch": 1,
+      "event": "interrupt",
+      "source": "voice"
+    },
+    {
+      "ms": 304.045,
+      "tick": 6,
+      "epoch": 1,
+      "event": "hold_sent"
+    },
+    {
+      "ms": 313.186,
+      "tick": 7,
+      "epoch": 1,
+      "event": "hold",
+      "speed": 0.0
+    },
+    {
+      "ms": 414.248,
+      "tick": 9,
+      "epoch": 1,
+      "event": "settled",
+      "speed": 0.0
+    },
+    {
+      "ms": 1053.491,
+      "tick": 21,
+      "epoch": 1,
+      "event": "partial",
+      "target": null
+    },
+    {
+      "ms": 1376.677,
+      "tick": 27,
+      "epoch": 1,
+      "event": "partial",
+      "target": null
+    },
+    {
+      "ms": 2105.993,
+      "tick": 42,
+      "epoch": 1,
+      "event": "partial",
+      "target": null
+    },
+    {
+      "ms": 2136.329,
+      "tick": 43,
+      "epoch": 1,
+      "event": "partial",
+      "target": null
+    },
+    {
+      "ms": 2370.66,
+      "tick": 47,
+      "epoch": 1,
+      "event": "partial",
+      "target": "B"
+    },
+    {
+      "ms": 3755.536,
+      "tick": 74,
+      "epoch": 1,
+      "event": "final",
+      "goal": "B"
+    },
+    {
+      "ms": 3755.544,
+      "tick": 74,
+      "epoch": 1,
+      "event": "goal",
+      "goal": "right"
+    },
+    {
+      "ms": 3755.564,
+      "tick": 74,
+      "epoch": 1,
+      "event": "request",
+      "n": 1,
+      "goal": "right",
+      "seq": [
+        74
+      ]
+    },
+    {
+      "ms": 4398.52,
+      "tick": 87,
+      "epoch": 1,
+      "event": "delta",
+      "n": 1
+    },
+    {
+      "ms": 4455.243,
+      "tick": 88,
+      "epoch": 1,
+      "event": "act",
+      "skill": "approach",
+      "n": 1
+    },
+    {
+      "ms": 4464.514,
+      "tick": 89,
+      "epoch": 1,
+      "event": "motion",
+      "skill": "approach"
+    },
+    {
+      "ms": 4499.064,
+      "tick": 89,
+      "epoch": 1,
+      "event": "eos",
+      "n": 1
+    },
+    {
+      "ms": 8486.416,
+      "tick": 168,
+      "epoch": 1,
+      "event": "completed",
+      "skill": "approach"
+    },
+    {
+      "ms": 8516.8,
+      "tick": 168,
+      "epoch": 1,
+      "event": "act",
+      "skill": "grasp",
+      "n": 1
+    },
+    {
+      "ms": 8526.127,
+      "tick": 169,
+      "epoch": 1,
+      "event": "motion",
+      "skill": "grasp"
+    },
+    {
+      "ms": 9398.699,
+      "tick": 186,
+      "epoch": 1,
+      "event": "completed",
+      "skill": "grasp"
+    },
+    {
+      "ms": 9427.299,
+      "tick": 186,
+      "epoch": 1,
+      "event": "act",
+      "skill": "lift",
+      "n": 1
+    },
+    {
+      "ms": 9437.955,
+      "tick": 187,
+      "epoch": 1,
+      "event": "motion",
+      "skill": "lift"
+    },
+    {
+      "ms": 11168.756,
+      "tick": 221,
+      "epoch": 1,
+      "event": "completed",
+      "skill": "lift"
+    },
+    {
+      "ms": 11209.3,
+      "tick": 221,
+      "epoch": 1,
+      "event": "act",
+      "skill": "right",
+      "n": 1
+    },
+    {
+      "ms": 11230.609,
+      "tick": 222,
+      "epoch": 1,
+      "event": "motion",
+      "skill": "right"
+    },
+    {
+      "ms": 12400.539,
+      "tick": 245,
+      "epoch": 1,
+      "event": "onset"
+    },
+    {
+      "ms": 12400.544,
+      "tick": 245,
+      "epoch": 2,
+      "event": "interrupt",
+      "source": "voice"
+    },
+    {
+      "ms": 12429.181,
+      "tick": 245,
+      "epoch": 2,
+      "event": "hold_sent"
+    },
+    {
+      "ms": 12450.175,
+      "tick": 246,
+      "epoch": 2,
+      "event": "hold",
+      "speed": 0.056902
+    },
+    {
+      "ms": 12795.631,
+      "tick": 253,
+      "epoch": 2,
+      "event": "settled",
+      "speed": 0.002494
+    },
+    {
+      "ms": 12973.69,
+      "tick": 256,
+      "epoch": 2,
+      "event": "partial",
+      "target": null
+    },
+    {
+      "ms": 13662.367,
+      "tick": 269,
+      "epoch": 2,
+      "event": "partial",
+      "target": null
+    },
+    {
+      "ms": 14078.652,
+      "tick": 278,
+      "epoch": 2,
+      "event": "partial",
+      "target": "A"
+    },
+    {
+      "ms": 14078.67,
+      "tick": 278,
+      "epoch": 2,
+      "event": "request",
+      "n": 2,
+      "goal": "left",
+      "seq": [
+        278
+      ]
+    },
+    {
+      "ms": 14078.687,
+      "tick": 278,
+      "epoch": 2,
+      "event": "prepare",
+      "n": 2,
+      "goal": "left"
+    },
+    {
+      "ms": 14738.44,
+      "tick": 291,
+      "epoch": 2,
+      "event": "delta",
+      "n": 2
+    },
+    {
+      "ms": 14815.476,
+      "tick": 292,
+      "epoch": 2,
+      "event": "eos",
+      "n": 2
+    },
+    {
+      "ms": 15266.332,
+      "tick": 301,
+      "epoch": 2,
+      "event": "final",
+      "goal": "A"
+    },
+    {
+      "ms": 15266.338,
+      "tick": 301,
+      "epoch": 2,
+      "event": "goal",
+      "goal": "left"
+    },
+    {
+      "ms": 15266.344,
+      "tick": 301,
+      "epoch": 2,
+      "event": "reuse",
+      "n": 2
+    },
+    {
+      "ms": 15271.424,
+      "tick": 301,
+      "epoch": 2,
+      "event": "act",
+      "skill": "left",
+      "n": 2
+    },
+    {
+      "ms": 15294.443,
+      "tick": 302,
+      "epoch": 2,
+      "event": "motion",
+      "skill": "left"
+    },
+    {
+      "ms": 23291.711,
+      "tick": 460,
+      "epoch": 2,
+      "event": "completed",
+      "skill": "left"
+    },
+    {
+      "ms": 23322.892,
+      "tick": 460,
+      "epoch": 2,
+      "event": "finish",
+      "status": "done"
+    }
+  ]
+}
